@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Raksha Bandhan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=Kalam:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFFBF6;
+    --paper:#FFF3EC;
+    --paper-2:#FCEFFB;
+    --blush:#FFD3DE;
+    --lavender:#E9DBFA;
+    --rose:#F2879B;
+    --gold:#D9A441;
+    --gold-deep:#C4832B;
+    --plum:#452B45;
+    --plum-soft:#8A719A;
+    --shadow: 0 20px 45px -18px rgba(69,43,69,0.28);
+    --shadow-sm: 0 10px 24px -12px rgba(69,43,69,0.25);
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{ margin:0; background:var(--cream); color:var(--plum); font-family:'Poppins', sans-serif; overflow-x:hidden; }
+  ::selection{ background:var(--blush); color:var(--plum); }
+  h1,h2,h3{ font-family:'Fraunces', serif; margin:0; font-weight:700; }
+  .script{ font-family:'Kalam', cursive; }
+  :focus-visible{ outline:3px solid var(--plum); outline-offset:4px; border-radius:6px; }
+
+  .blob{ position:fixed; border-radius:50%; filter:blur(75px); opacity:0.4; z-index:0; pointer-events:none; animation:drift 24s ease-in-out infinite; }
+  .blob.b1{ width:420px; height:420px; background:var(--blush); top:-120px; left:-110px; animation-duration:27s; }
+  .blob.b2{ width:380px; height:380px; background:var(--lavender); bottom:5%; right:-140px; animation-duration:31s; animation-delay:-6s; }
+  .blob.b3{ width:280px; height:280px; background:#FCE3C6; top:42%; left:58%; animation-duration:23s; animation-delay:-11s; }
+  @keyframes drift{ 0%,100%{transform:translate(0,0) scale(1);} 33%{transform:translate(30px,-40px) scale(1.08);} 66%{transform:translate(-25px,25px) scale(.95);} }
+  .sticker{ position:fixed; font-size:1.6rem; opacity:.6; z-index:1; pointer-events:none; animation:floaty 6s ease-in-out infinite; }
+  @keyframes floaty{ 0%,100%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-14px) rotate(8deg);} }
+
+  main{ position:relative; z-index:2; }
+  section{ padding:6.5rem 6vw; max-width:1120px; margin:0 auto; position:relative; }
+  @media (max-width:640px){ section{ padding:4rem 6vw; } }
+
+  .thread-rail{ position:fixed; top:0; right:18px; height:100vh; width:60px; z-index:5; pointer-events:none; }
+  @media (max-width:780px){ .thread-rail{ right:4px; width:36px; } }
+  .thread-rail svg{ width:100%; height:100%; overflow:visible; }
+  #threadPath{ fill:none; stroke:var(--plum); stroke-width:3; stroke-linecap:round; opacity:.22; }
+  #threadFill{ fill:none; stroke:var(--gold-deep); stroke-width:3; stroke-linecap:round; stroke-dasharray:3000; stroke-dashoffset:3000; }
+  .thread-tassel{ position:absolute; left:50%; transform:translateX(-50%); font-size:20px; transition:top .1s linear; }
+
+  .board-bar{ position:relative; z-index:2; display:flex; justify-content:center; padding-top:1.6rem; }
+  .board-pill{ background:var(--paper); border:1px solid rgba(69,43,69,.08); padding:.5rem 1.2rem; border-radius:999px; font-size:.85rem; box-shadow:var(--shadow-sm); color:var(--plum-soft); display:flex; gap:.5rem; align-items:center; }
+  #progressDots{ letter-spacing:2px; }
+
+  .pin-card{ position:relative; background:var(--paper); border-radius:18px; box-shadow:var(--shadow-sm); }
+  .tape{ position:absolute; top:-14px; left:50%; transform:translateX(-50%) rotate(-3deg); width:70px; height:26px; background:repeating-linear-gradient(-45deg, rgba(255,255,255,.55) 0 6px, rgba(233,219,250,.75) 6px 12px); border:1px solid rgba(255,255,255,.6); box-shadow:0 3px 6px rgba(69,43,69,.12); }
+
+  /* ---------- reveal-up entrance ---------- */
+  .reveal-up{ opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal-up.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- hero ---------- */
+  .hero{ min-height:88vh; display:flex; flex-direction:column; justify-content:center; gap:2.4rem; }
+  .hero-top{ display:flex; flex-wrap:wrap; align-items:center; gap:2.6rem; }
+  .polaroid{ background:#fff; padding:14px 14px 44px; border-radius:6px; box-shadow:var(--shadow); transform:rotate(-6deg); width:200px; flex-shrink:0; position:relative; transition:transform .15s ease-out; cursor:pointer; }
+  .polaroid .frame{ width:100%; aspect-ratio:1/1; border-radius:2px; background:linear-gradient(135deg,var(--blush),var(--lavender)); display:flex; align-items:center; justify-content:center; font-size:3.4rem; }
+  .polaroid .cap{ font-family:'Kalam',cursive; text-align:center; margin-top:.6rem; color:var(--plum-soft); font-size:.95rem; }
+  .polaroid .tape{ top:-12px; }
+  .polaroid-secret{ font-family:'Kalam',cursive; font-size:.82rem; color:var(--rose); text-align:center; margin-top:.5rem; max-width:200px; opacity:0; transform:translateY(-4px); transition:opacity .4s ease, transform .4s ease; }
+  .polaroid-secret.show{ opacity:1; transform:translateY(0); }
+
+  .eyebrow{ font-family:'Kalam', cursive; font-size:1.05rem; color:var(--rose); background:rgba(242,135,155,.14); padding:.35rem 1rem; border-radius:999px; display:inline-block; transform:rotate(-2deg); }
+  .hero h1{ font-size:clamp(2.6rem, 7.4vw, 5.4rem); line-height:1; letter-spacing:-0.01em; max-width:15ch; margin-top:1.2rem; }
+  .hero h1 .hi{ font-style:italic; font-weight:500; color:var(--gold-deep); display:block; }
+  .hero p.sub{ margin-top:1.6rem; font-size:clamp(1.02rem,2vw,1.3rem); max-width:46ch; color:var(--plum-soft); }
+  .scrolldown{ margin-top:1rem; font-size:.9rem; color:var(--plum-soft); display:flex; align-items:center; gap:.6rem; }
+  .arrow{ animation:bob 1.6s ease-in-out infinite; }
+  @keyframes bob{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(6px);} }
+
+  .kicker{ font-family:'Kalam',cursive; color:var(--rose); font-size:1rem; margin-bottom:.6rem; display:block; }
+  .sec-title{ font-size:clamp(1.9rem, 4.6vw, 3rem); max-width:18ch; margin-bottom:2.4rem; }
+
+  /* ---------- picker ---------- */
+  .picker-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+  @media (max-width:700px){ .picker-grid{ grid-template-columns:repeat(2,1fr); } }
+  .pick-btn{ cursor:pointer; border:2px solid var(--plum); background:transparent; border-radius:18px; padding:1.2rem .8rem; font-size:1.5rem; font-weight:700; color:var(--plum); transition:all .25s ease; font-family:'Fraunces',serif; }
+  .pick-btn:hover{ background:var(--blush); border-color:var(--rose); transform:translateY(-4px); }
+  .pick-btn.active{ background:var(--rose); border-color:var(--rose); color:#fff; box-shadow:var(--shadow-sm); }
+  .archetype{ margin-top:1.8rem; background:var(--paper-2); border-radius:20px; padding:1.7rem 2rem; max-width:560px; box-shadow:var(--shadow-sm); opacity:0; transform:translateY(12px) rotate(-1deg); transition:opacity .4s ease, transform .4s ease; }
+  .archetype.show{ opacity:1; transform:translateY(0) rotate(-1deg); }
+  .archetype .tag{ font-family:'Kalam',cursive; color:var(--rose); font-size:1.05rem; }
+  .archetype h3{ font-size:1.5rem; margin:.3rem 0 .5rem; }
+
+  /* ---------- gate boxes (unlock games) ---------- */
+  .gate-box{ background:var(--paper-2); border-radius:26px; padding:2.2rem 2rem; text-align:center; box-shadow:var(--shadow-sm); max-width:480px; margin:0 auto; }
+  .gate-box p.copy{ color:var(--plum-soft); max-width:34ch; margin:.4rem auto 0; }
+  .catch-zone{ position:relative; height:250px; border-radius:18px; background:linear-gradient(160deg,var(--blush),var(--lavender)); overflow:hidden; margin:1.5rem 0 1rem; border:2px dashed rgba(69,43,69,.18); }
+  .floating-heart{ position:absolute; bottom:-14px; font-size:1.8rem; cursor:pointer; user-select:none; animation:floatUp linear forwards; }
+  @keyframes floatUp{ 0%{ transform:translateY(0) translateX(0) rotate(0deg); opacity:0; } 10%{ opacity:1; } 100%{ transform:translateY(-230px) translateX(var(--driftX,0px)) rotate(18deg); opacity:0; } }
+  .gate-status{ font-family:'Kalam',cursive; color:var(--plum-soft); font-size:1.05rem; }
+  .gate-status.done{ color:var(--gold-deep); font-weight:700; }
+
+  .mm-grid{ display:grid; grid-template-columns:repeat(3,84px); gap:.9rem; justify-content:center; margin:1.5rem auto 1rem; }
+  .mm-card{ perspective:900px; cursor:pointer; width:84px; height:84px; }
+  .mm-inner{ position:relative; width:100%; height:100%; transition:transform .5s ease; transform-style:preserve-3d; }
+  .mm-card.flipped .mm-inner, .mm-card.matched .mm-inner{ transform:rotateY(180deg); }
+  .mm-face{ position:absolute; inset:0; border-radius:14px; backface-visibility:hidden; display:flex; align-items:center; justify-content:center; font-size:1.8rem; }
+  .mm-front{ background:var(--lavender); box-shadow:var(--shadow-sm); }
+  .mm-back{ background:var(--paper); transform:rotateY(180deg); box-shadow:var(--shadow-sm); }
+  .mm-card.matched .mm-back{ box-shadow:0 0 0 3px var(--gold-deep), var(--shadow-sm); }
+
+  /* ---------- locked sections ---------- */
+  .locked-section .lock-overlay{ position:absolute; inset:0; z-index:4; display:flex; align-items:center; justify-content:center; text-align:center; padding:2rem; font-family:'Kalam',cursive; font-size:1.15rem; color:var(--plum-soft); background:rgba(255,251,246,.55); border-radius:20px; transition:opacity .6s ease; }
+  .locked-section .locked-content{ filter:blur(7px); opacity:.55; pointer-events:none; user-select:none; transition:filter .7s ease, opacity .7s ease; }
+  .locked-section.unlocked .lock-overlay{ opacity:0; pointer-events:none; }
+  .locked-section.unlocked .locked-content{ filter:none; opacity:1; pointer-events:auto; user-select:auto; }
+
+  /* ---------- truths masonry board ---------- */
+  .board{ columns:2 220px; column-gap:1.3rem; }
+  @media (max-width:640px){ .board{ columns:1; } }
+  .board .flip-card{ break-inside:avoid; margin-bottom:1.3rem; }
+  .board .flip-card:nth-child(odd) .pin-card{ transform:rotate(-2deg); }
+  .board .flip-card:nth-child(even) .pin-card{ transform:rotate(1.6deg); }
+  .flip-card{ perspective:1200px; cursor:pointer; }
+  .flip-inner{ position:relative; width:100%; height:190px; transition:transform .6s cubic-bezier(.2,.8,.2,1); transform-style:preserve-3d; }
+  .flip-card.flipped .flip-inner{ transform:rotateY(180deg); }
+  .flip-face{ position:absolute; inset:0; border-radius:18px; backface-visibility:hidden; display:flex; flex-direction:column; justify-content:center; padding:1.5rem 1.6rem; }
+  .flip-front{ background:var(--paper); box-shadow:var(--shadow-sm); }
+  .flip-front .num{ font-family:'Fraunces',serif; font-size:2.4rem; color:var(--rose); opacity:.7; }
+  .flip-front .hint{ font-family:'Kalam',cursive; margin-top:.4rem; font-size:.95rem; color:var(--plum-soft); }
+  .flip-back{ background:var(--blush); transform:rotateY(180deg); font-family:'Fraunces',serif; font-size:1.08rem; line-height:1.35; font-weight:600; box-shadow:var(--shadow-sm); }
+
+  /* ---------- then vs now ---------- */
+  .rewind-grid{ display:flex; flex-direction:column; gap:1rem; }
+  .rewind-row{ display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:1.1rem; background:var(--paper); border-radius:18px; padding:1.2rem 1.4rem; box-shadow:var(--shadow-sm); }
+  @media (max-width:640px){ .rewind-row{ grid-template-columns:1fr; text-align:center; gap:.5rem; } .rewind-arrow{ transform:rotate(90deg); } }
+  .rewind-then, .rewind-now{ font-size:.98rem; line-height:1.4; }
+  .rewind-then{ color:var(--plum-soft); }
+  .rewind-now{ color:var(--plum); font-weight:600; }
+  .rewind-tag{ font-family:'Kalam',cursive; font-size:.72rem; color:var(--rose); display:block; margin-bottom:.2rem; }
+  .rewind-arrow{ font-size:1.3rem; color:var(--gold-deep); }
+
+  /* ---------- group chat ---------- */
+  .chat-frame{ max-width:460px; margin:0 auto; background:var(--paper); border-radius:26px; padding:1.6rem 1.2rem; box-shadow:var(--shadow); }
+  .chat-title{ text-align:center; font-family:'Kalam',cursive; font-size:.95rem; color:var(--plum-soft); padding-bottom:.9rem; border-bottom:1px dashed rgba(69,43,69,.15); margin-bottom:1rem; }
+  .chat-row{ display:flex; margin:.55rem 0; opacity:0; transform:translateY(10px); transition:opacity .5s ease, transform .5s ease; }
+  .chat-row.in{ opacity:1; transform:translateY(0); }
+  .chat-row.me{ justify-content:flex-end; }
+  .chat-bubble{ max-width:75%; padding:.65rem 1rem; border-radius:16px; font-size:.92rem; line-height:1.35; box-shadow:var(--shadow-sm); }
+  .chat-row.them .chat-bubble{ background:var(--lavender); border-bottom-left-radius:4px; }
+  .chat-row.me .chat-bubble{ background:var(--rose); color:#fff; border-bottom-right-radius:4px; }
+  .chat-sender{ display:block; font-family:'Kalam',cursive; font-size:.72rem; opacity:.75; margin-bottom:.15rem; }
+
+  /* ---------- letter / envelope ---------- */
+  .letter-wrap{ text-align:center; }
+  .envelope{ width:280px; margin:2rem auto 0; position:relative; height:190px; }
+  .env-body{ position:absolute; inset:0; background:linear-gradient(160deg,var(--gold),var(--gold-deep)); border-radius:10px; box-shadow:var(--shadow); }
+  .env-shade{ position:absolute; left:0; right:0; bottom:0; height:60%; background:rgba(69,43,69,.14); border-radius:0 0 10px 10px; clip-path:polygon(0 0,50% 45%,100% 0,100% 100%,0 100%); }
+  .env-flap{ position:absolute; top:0; left:0; width:100%; height:56%; background:linear-gradient(160deg,#E7BB63,var(--gold)); clip-path:polygon(0 0,100% 0,50% 100%); transform-origin:top center; transition:transform .8s cubic-bezier(.3,.8,.3,1); z-index:3; border-radius:10px 10px 0 0; }
+  .envelope.open .env-flap{ transform:rotateX(160deg); }
+  .seal{ position:absolute; top:38%; left:50%; transform:translate(-50%,-50%); width:64px; height:64px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#E9A6B4,var(--rose)); display:flex; align-items:center; justify-content:center; font-size:1.5rem; color:#fff; border:none; cursor:pointer; box-shadow:0 6px 14px rgba(69,43,69,.35); z-index:4; transition:transform .25s ease, opacity .4s ease; animation:sealPulse 2.4s ease-in-out infinite; }
+  @keyframes sealPulse{ 0%,100%{ box-shadow:0 6px 14px rgba(69,43,69,.35);} 50%{ box-shadow:0 6px 22px rgba(242,135,155,.55);} }
+  .seal:hover{ transform:translate(-50%,-50%) scale(1.08); }
+  .envelope.open .seal{ opacity:0; pointer-events:none; animation:none; }
+  .letter-peek{ position:absolute; left:8%; width:84%; top:20%; height:60%; background:var(--cream); border-radius:6px; box-shadow:0 6px 16px rgba(69,43,69,.15); transform:translateY(0); transition:transform .8s cubic-bezier(.2,.8,.2,1); z-index:2; }
+  .envelope.open .letter-peek{ transform:translateY(-46px); }
+  .letter-full{ max-width:560px; margin:2.4rem auto 0; background:repeating-linear-gradient(var(--cream) 0 34px, rgba(69,43,69,.08) 35px 36px); background-color:var(--cream); border-radius:14px; padding:2.4rem 2.2rem 2.2rem; text-align:left; box-shadow:var(--shadow); position:relative; opacity:0; transform:translateY(18px); max-height:0; overflow:hidden; transition:opacity .7s ease, transform .7s ease; }
+  .letter-full.show{ opacity:1; transform:translateY(0); max-height:900px; padding:2.4rem 2.2rem 2.2rem; }
+  .letter-full .to{ font-family:'Kalam',cursive; font-size:1.2rem; color:var(--rose); }
+  .letter-full p{ font-family:'Kalam',cursive; font-size:1.15rem; line-height:1.9; color:var(--plum); margin:.9rem 0; }
+  .letter-full .from{ font-family:'Kalam',cursive; font-size:1.25rem; color:var(--gold-deep); text-align:right; margin-top:1.2rem; }
+  .letter-full .heart-doodle{ position:absolute; bottom:12px; left:16px; font-size:1.3rem; opacity:.6; }
+  .letter-full .ps{ font-family:'Kalam',cursive; font-size:.95rem; color:var(--plum-soft); border-top:1px dashed rgba(69,43,69,.2); padding-top:.8rem; margin-top:1.4rem; }
+
+  /* ---------- games & gifts ---------- */
+  .games-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1.8rem; align-items:start; }
+  @media (max-width:800px){ .games-grid{ grid-template-columns:1fr; } }
+  .game-card{ background:var(--paper-2); border-radius:22px; padding:2rem 1.8rem; box-shadow:var(--shadow-sm); text-align:center; }
+  .game-card h3{ font-size:1.3rem; margin-bottom:.4rem; }
+  .game-card .sub{ color:var(--plum-soft); font-size:.9rem; margin-bottom:1.4rem; }
+
+  .wheel-holder{ position:relative; width:220px; margin:0 auto 1.4rem; }
+  .wheel-pointer{ position:absolute; top:-6px; left:50%; font-size:1.5rem; z-index:3; animation:pointerWiggle 2.4s ease-in-out infinite; transform-origin:top center; }
+  @keyframes pointerWiggle{ 0%,100%{ transform:translateX(-50%) rotate(-8deg);} 50%{ transform:translateX(-50%) rotate(8deg);} }
+  #wheelSvg{ display:block; width:220px; height:220px; transition:transform 3.4s cubic-bezier(.15,.85,.2,1); }
+  .spin-btn, .tie-btn{ background:var(--rose); color:#fff; border:none; padding:.85rem 2rem; font-size:1.05rem; font-weight:600; border-radius:999px; cursor:pointer; box-shadow:var(--shadow-sm); transition:transform .2s ease; }
+  .spin-btn:hover, .tie-btn:hover{ transform:scale(1.05); }
+  .spin-btn:disabled{ opacity:.55; cursor:default; transform:none; }
+  .wheel-result{ margin-top:1.1rem; font-family:'Fraunces',serif; font-style:italic; font-size:1rem; min-height:2.4rem; max-width:32ch; margin-left:auto; margin-right:auto; opacity:0; transform:translateY(6px); transition:opacity .4s ease, transform .4s ease; }
+  .wheel-result.show{ opacity:1; transform:translateY(0); }
+
+  .scratch-box{ position:relative; width:100%; max-width:300px; height:170px; margin:0 auto; border-radius:16px; overflow:hidden; box-shadow:var(--shadow-sm); }
+  .scratch-msg{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,var(--blush),var(--lavender)); padding:1.2rem; text-align:center; font-family:'Fraunces',serif; font-size:1rem; font-weight:600; }
+  #scratchCanvas{ position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:grab; transition:opacity .6s ease; }
+  .scratch-hint{ margin-top:1rem; font-size:.85rem; color:var(--plum-soft); font-family:'Kalam',cursive; }
+
+  /* ---------- gift coupons ---------- */
+  .vault-list{ margin-top:2.4rem; text-align:left; display:none; }
+  .coupon{ position:relative; background:var(--paper); border-radius:14px; padding:1rem 1.3rem 1rem 1.6rem; box-shadow:var(--shadow-sm); font-family:'Fraunces',serif; font-size:.98rem; font-weight:600; border-left:3px dashed var(--gold-deep); margin-top:1rem; opacity:0; transform:scale(.92) translateY(8px); animation:couponIn .5s ease forwards; }
+  @keyframes couponIn{ to{ opacity:1; transform:scale(1) translateY(0); } }
+  .coupon::before, .coupon::after{ content:''; position:absolute; left:-8px; width:16px; height:16px; border-radius:50%; background:var(--paper-2); }
+  .coupon::before{ top:-8px; } .coupon::after{ bottom:-8px; }
+  .coupon .stamp{ position:absolute; top:8px; right:10px; font-family:'Kalam',cursive; font-size:.65rem; border:1.5px solid var(--rose); color:var(--rose); padding:.1rem .45rem; border-radius:6px; transform:rotate(-8deg); opacity:.85; }
+
+  /* ---------- promises ---------- */
+  .promise-list{ list-style:none; padding:0; margin:0; counter-reset:promise; }
+  .promise-list li{ counter-increment:promise; display:flex; gap:1.3rem; align-items:flex-start; padding:1.3rem 0; border-bottom:1px dashed rgba(69,43,69,.18); font-size:1.1rem; }
+  .promise-list li::before{ content:counter(promise); font-family:'Fraunces',serif; font-weight:700; font-size:1.5rem; color:var(--gold-deep); min-width:2.1rem; }
+
+  /* ---------- stats ---------- */
+  .stats-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1.1rem; }
+  @media (max-width:780px){ .stats-grid{ grid-template-columns:repeat(2,1fr); } }
+  .stat-card{ background:var(--paper); border-radius:18px; padding:1.7rem 1rem; text-align:center; box-shadow:var(--shadow-sm); }
+  .stat-num{ font-family:'Fraunces',serif; font-size:2.1rem; color:var(--rose); min-height:2.5rem; }
+  .stat-label{ font-size:.82rem; color:var(--plum-soft); margin-top:.35rem; }
+
+  /* ---------- tie moment ---------- */
+  .tie-moment{ text-align:center; padding-top:4.5rem; padding-bottom:5.5rem; }
+  .reveal-msg{ margin-top:2.2rem; font-family:'Fraunces',serif; font-style:italic; font-size:clamp(1.15rem,2.2vw,1.5rem); max-width:44ch; margin-left:auto; margin-right:auto; opacity:0; transform:translateY(10px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal-msg.show{ opacity:1; transform:translateY(0); }
+  .thread-fact{ margin-top:1.4rem; font-size:.85rem; color:var(--plum-soft); font-family:'Kalam',cursive; max-width:36ch; margin-left:auto; margin-right:auto; }
+
+  /* ---------- closing ---------- */
+  .closing{ text-align:center; }
+  .closing p.big{ font-family:'Fraunces',serif; font-size:clamp(1.4rem,3.2vw,2.1rem); line-height:1.45; max-width:26ch; margin:0 auto; }
+  .closing .sign{ margin-top:1.8rem; font-family:'Kalam',cursive; font-size:1.25rem; color:var(--gold-deep); }
+
+  footer{ text-align:center; padding:2.4rem 6vw 3.4rem; font-size:.85rem; color:var(--plum-soft); position:relative; z-index:2; }
+  footer .footer-secret{ display:block; margin-top:.4rem; font-family:'Kalam',cursive; font-size:.78rem; opacity:.7; }
+  canvas#confettiCanvas{ position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:50; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+    html{ scroll-behavior:auto; }
+    .reveal-up{ opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+<div class="sticker" style="top:14%; left:6%;">✨</div>
+<div class="sticker" style="top:62%; left:3%; animation-delay:-2s;">🩷</div>
+<div class="sticker" style="top:30%; right:9%; animation-delay:-4s;">⭐</div>
+
+<canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+<div class="thread-rail" aria-hidden="true">
+  <svg viewBox="0 0 60 1000" preserveAspectRatio="none">
+    <path id="threadPath" d="M30,0 C10,120 50,240 30,360 C10,480 50,600 30,720 C10,840 50,920 30,1000" />
+    <path id="threadFill" d="M30,0 C10,120 50,240 30,360 C10,480 50,600 30,720 C10,840 50,920 30,1000" />
+  </svg>
+  <div class="thread-tassel" id="tassel" style="top:0;">🪢</div>
+</div>
+
+<div class="board-bar"><div class="board-pill">🩷 sisterhood board · private · <span id="progressDots">🔒🔒🔒</span></div></div>
+
+<main>
+
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="polaroid" id="polaroid">
+          <div class="tape"></div>
+          <div class="frame">🎀</div>
+          <div class="cap">us, probably arguing</div>
+        </div>
+        <div class="polaroid-secret" id="polaroidSecret">tap me a few more times, I dare you</div>
+      </div>
+      <div>
+        <span class="eyebrow">a board you didn't ask for, but here we are</span>
+        <h1>Happy Raksha<span class="hi">Bandhan,<br>trouble makers.</span></h1>
+        <p class="sub">To the four of you — my built-in critics, hype squad, and the reason my wallet is permanently lighter. Play your way down. There's a letter, a couple of games, and real gifts waiting at the end. No skipping ahead, I already know you're tempted.</p>
+        <div class="scrolldown"><span class="arrow">↓</span> keep scrolling, it's worth it</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="picker">
+    <div class="reveal-up"><span class="kicker">step one</span><h2 class="sec-title">Pick a number. Any number.</h2></div>
+    <div class="picker-grid" role="group" aria-label="Pick your number">
+      <button class="pick-btn" data-n="1">1</button>
+      <button class="pick-btn" data-n="2">2</button>
+      <button class="pick-btn" data-n="3">3</button>
+      <button class="pick-btn" data-n="4">4</button>
+    </div>
+    <div class="archetype" id="archetype">
+      <span class="tag" id="arch-tag"></span>
+      <h3 id="arch-title"></h3>
+      <p id="arch-desc"></p>
+    </div>
+  </section>
+
+  <section class="gate-a">
+    <div class="reveal-up"><span class="kicker">step two · mini game</span><h2 class="sec-title" style="margin:0 auto 0;">Catch 5 hearts to unlock the board</h2></div>
+    <div class="gate-box">
+      <p class="copy">They float, you tap. Emotionally manipulative? Maybe. Effective? Also yes.</p>
+      <div class="catch-zone" id="catchZone"></div>
+      <div class="gate-status" id="gateAStatus">0 / 5 caught</div>
+    </div>
+  </section>
+
+  <section class="truths locked-section" id="truthsSection">
+    <div class="lock-overlay">🔒 catch 5 hearts above to unlock the truths board</div>
+    <div class="locked-content">
+      <div class="reveal-up"><span class="kicker">pinned by law</span><h2 class="sec-title">A few undisputed truths</h2></div>
+      <div class="board">
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-face flip-front pin-card"><div class="tape"></div><span class="num">01</span><span class="hint">tap to reveal</span></div>
+          <div class="flip-face flip-back">You raid my cupboard, my charger, and my snacks like it's a group project you never signed up for — and somehow I never even get a cut of the credit.</div>
+        </div></div>
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-face flip-front pin-card"><div class="tape"></div><span class="num">02</span><span class="hint">tap to reveal</span></div>
+          <div class="flip-face flip-back">Every fight lasts exactly four minutes. Every hug after fixes all four years before it. Math doesn't check out, love does.</div>
+        </div></div>
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-face flip-front pin-card"><div class="tape"></div><span class="num">03</span><span class="hint">tap to reveal</span></div>
+          <div class="flip-face flip-back">You roast me better than anyone alive — mostly because you had front-row seats to build the material, since childhood, unpaid.</div>
+        </div></div>
+        <div class="flip-card"><div class="flip-inner">
+          <div class="flip-face flip-front pin-card"><div class="tape"></div><span class="num">04</span><span class="hint">tap to reveal</span></div>
+          <div class="flip-face flip-back">I complain about you to everyone. I will fight literally anyone else who tries — no notice needed, no questions asked.</div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rewind">
+    <div class="reveal-up"><span class="kicker">memory lane, unedited</span><h2 class="sec-title">Then vs. now</h2></div>
+    <div class="rewind-grid">
+      <div class="rewind-row reveal-up">
+        <div class="rewind-then"><span class="rewind-tag">then</span>Fighting over the TV remote like it was a UN resolution.</div>
+        <div class="rewind-arrow">→</div>
+        <div class="rewind-now"><span class="rewind-tag">now</span>Fighting over who has to call Mom back first.</div>
+      </div>
+      <div class="rewind-row reveal-up">
+        <div class="rewind-then"><span class="rewind-tag">then</span>You copying my homework five minutes before class.</div>
+        <div class="rewind-arrow">→</div>
+        <div class="rewind-now"><span class="rewind-tag">now</span>You copying my terrible life decisions, with slightly more confidence.</div>
+      </div>
+      <div class="rewind-row reveal-up">
+        <div class="rewind-then"><span class="rewind-tag">then</span>Me "accidentally" eating your share of the food.</div>
+        <div class="rewind-arrow">→</div>
+        <div class="rewind-now"><span class="rewind-tag">now</span>Still eating your share. Zero apologies issued or planned.</div>
+      </div>
+      <div class="rewind-row reveal-up">
+        <div class="rewind-then"><span class="rewind-tag">then</span>Snitching on each other to Mom within the hour.</div>
+        <div class="rewind-arrow">→</div>
+        <div class="rewind-now"><span class="rewind-tag">now</span>Covering for each other before she even finishes the question.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chat">
+    <div class="reveal-up"><span class="kicker">exhibit a</span><h2 class="sec-title" style="margin:0 auto 2rem;">The group chat, unfiltered</h2></div>
+    <div class="chat-frame">
+      <div class="chat-title">🩷 fam chat (247 unread) 🩷</div>
+      <div id="chatFeed"></div>
+    </div>
+  </section>
+
+  <section class="gate-b">
+    <div class="reveal-up"><span class="kicker">step three · mini game</span><h2 class="sec-title" style="margin:0 auto 0;">Match 3 pairs to unlock your letter</h2></div>
+    <div class="gate-box">
+      <p class="copy">Flip two at a time. Find all three matches. Cheating by right-clicking is beneath you, but I see you considering it.</p>
+      <div class="mm-grid" id="mmGrid"></div>
+      <div class="gate-status" id="gateBStatus">0 / 3 matched</div>
+    </div>
+  </section>
+
+  <section class="letter-wrap locked-section" id="letterSection">
+    <div class="lock-overlay">🔒 match all 3 pairs above to unlock your letter</div>
+    <div class="locked-content">
+      <div class="reveal-up"><span class="kicker">step four</span><h2 class="sec-title" style="margin:0 auto 0.4rem;">Open your letter</h2></div>
+      <p style="color:var(--plum-soft); max-width:36ch; margin:0 auto;">Tap the seal. I promise it's more sincere than everything above it — and it unlocks your gifts.</p>
+
+      <div class="envelope" id="envelope">
+        <div class="env-body"></div>
+        <div class="letter-peek"></div>
+        <div class="env-shade"></div>
+        <div class="env-flap"></div>
+        <button class="seal" id="sealBtn" aria-label="Open the letter">💌</button>
+      </div>
+
+      <div class="letter-full" id="letterFull">
+        <span class="to">To the four chaos agents I call sisters,</span>
+        <p>If you're reading this, congratulations — you survived a heart hunt and a memory game to get to the mushy part. I see you. I'm proud of you. Slightly suspicious of how competitive you got over a matching game. But proud.</p>
+        <p>I don't say this often, mostly because you'd never let me hear the end of it, so I'm saying it here instead, in writing, where you can't interrupt me: you four are the loudest group chat, the harshest critics, and somehow still the softest place I have to land. Every ridiculous fight we've had has taught me more about being loved unconditionally than anything else in my life ever has.</p>
+        <p>Thank you for the teasing, the unsolicited advice, the borrowed everything, the "I told you so"s I deserved, and the way you all still show up — every single time, no questions asked, no matter how far apart life puts us. That's the part that actually matters. That's the part I'd never trade.</p>
+        <p>So here's to another year of you three ganging up on me and me pretending I mind. Happy Raksha Bandhan. Tie it tight — I'm not going anywhere. Go claim your gifts below, you've earned them.</p>
+        <span class="from">— your one and only, most tolerant brother</span>
+        <span class="heart-doodle">🩷</span>
+        <div class="ps">P.S. — yes, this whole page was overkill. No, I don't regret it.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="games locked-section" id="giftsSection">
+    <div class="lock-overlay">🔒 open your letter above to unlock your gifts</div>
+    <div class="locked-content">
+      <div class="reveal-up"><span class="kicker">final step</span><h2 class="sec-title">Spin, scratch, and collect your gifts</h2></div>
+      <div class="games-grid">
+
+        <div class="game-card">
+          <h3>Spin the Gift Wheel</h3>
+          <div class="sub">one spin, one real, redeemable gift</div>
+          <div class="wheel-holder">
+            <div class="wheel-pointer">📍</div>
+            <svg id="wheelSvg" viewBox="0 0 200 200"></svg>
+          </div>
+          <button class="spin-btn" id="spinBtn">Spin it</button>
+          <div class="wheel-result" id="wheelResult"></div>
+        </div>
+
+        <div class="game-card">
+          <h3>Scratch Card</h3>
+          <div class="sub">scratch the foil, don't overthink it</div>
+          <div class="scratch-box">
+            <div class="scratch-msg">🎁 bonus gift underneath — scratch to claim it</div>
+            <canvas id="scratchCanvas"></canvas>
+          </div>
+          <div class="scratch-hint">use your finger or mouse — scratch like it owes you money</div>
+        </div>
+
+      </div>
+
+      <div class="vault-list" id="vaultList">
+        <div class="kicker">your gifts so far</div>
+        <div id="vaultItems"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="promises">
+    <div class="reveal-up"><span class="kicker">the fine print</span><h2 class="sec-title">My rakhi promises, in order</h2></div>
+    <ul class="promise-list">
+      <li>I'll pick up your calls — even the 11pm ones that are about nothing at all, especially those.</li>
+      <li>I will never, under any circumstance, admit you were right in front of others. In private, maybe. Rarely.</li>
+      <li>First one in your corner during a fight, last one to leave it.</li>
+      <li>There's always room on the couch, and always a seat in every plan, no RSVP required.</li>
+      <li>Forever your free tech support, backup ATM, and favorite villain in your retellings of family stories.</li>
+    </ul>
+  </section>
+
+  <section class="stats">
+    <div class="reveal-up"><span class="kicker">by the numbers</span><h2 class="sec-title">The math checks out (it does not)</h2></div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num" data-count="1000" data-suffix="+">0</div><div class="stat-label">fights won (by my own scoring)</div></div>
+      <div class="stat-card"><div class="stat-num" id="errorStat">loading…</div><div class="stat-label">times I admitted you were right</div></div>
+      <div class="stat-card"><div class="stat-num" data-count="99" data-suffix="%">0</div><div class="stat-label">memes sent, laughed at in secret</div></div>
+      <div class="stat-card"><div class="stat-num">∞</div><div class="stat-label">love, no returns or exchanges</div></div>
+    </div>
+  </section>
+
+  <section class="tie-moment">
+    <div class="reveal-up"><span class="kicker">last step</span><h2 class="sec-title" style="margin:0 auto 1rem;">Okay, your turn.</h2></div>
+    <p style="color:var(--plum-soft); max-width:38ch; margin:0 auto;">Tie it for me. I promise to wear it, complain about it slightly, and never actually take it off.</p>
+    <button class="tie-btn" id="tieBtn">Tie the Rakhi 🪢</button>
+    <p class="reveal-msg" id="revealMsg">There. Done. Now I'm officially, contractually, forever yours to annoy and protect — in that order.</p>
+    <p class="thread-fact">fun fact: this exact little thread has been sealing this exact promise for something like 6,000 years. we're just the latest two (four, five) people dumb enough to keep tradition alive.</p>
+  </section>
+
+  <section class="closing">
+    <span class="kicker">that's all</span>
+    <p class="big">Sisters don't need explaining. You're the noise I'd miss in a quiet house, the honesty I never asked for, and the safest place my secrets ever went.</p>
+    <p class="sign">— your one and only, most tolerant brother</p>
+  </section>
+
+  <footer>made with more love than coding skill · happy raksha bandhan 🪢
+    <span class="footer-secret">(yes I definitely spent way too long on the confetti physics)</span>
+  </footer>
+
+</main>
+
+<script>
+(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- reveal-up on scroll ---- */
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); revealObs.unobserve(e.target); } });
+  }, { threshold:0.2 });
+  document.querySelectorAll('.reveal-up').forEach(el => revealObs.observe(el));
+
+  /* ---- confetti (shared) ---- */
+  const canvas = document.getElementById('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let animId = null;
+  function resize(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  window.addEventListener('resize', resize); resize();
+  const colors = ['#D9A441', '#F2879B', '#E9DBFA', '#FFD3DE', '#452B45'];
+  function burstConfetti(originYFrac){
+    if (reduceMotion) return;
+    const count = 90;
+    const originX = canvas.width / 2;
+    const originY = canvas.height * (originYFrac || 0.35);
+    for (let i = 0; i < count; i++){
+      particles.push({ x: originX + (Math.random()-0.5)*220, y: originY,
+        vx:(Math.random()-0.5)*10, vy:Math.random()*-10-4, size:Math.random()*7+4,
+        color: colors[Math.floor(Math.random()*colors.length)], rot:Math.random()*360,
+        vrot:(Math.random()-0.5)*10, life:0 });
+    }
+    if (!animId) animId = requestAnimationFrame(tickConfetti);
+  }
+  function tickConfetti(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p => {
+      p.vy += 0.28; p.x += p.vx; p.y += p.vy; p.rot += p.vrot; p.life++;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle = p.color; ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*0.6); ctx.restore();
+    });
+    particles = particles.filter(p => p.y < canvas.height + 40 && p.life < 260);
+    if (particles.length > 0){ animId = requestAnimationFrame(tickConfetti); }
+    else { ctx.clearRect(0,0,canvas.width,canvas.height); animId = null; }
+  }
+
+  /* ---- progress tracker ---- */
+  const progressDotsEl = document.getElementById('progressDots');
+  const progress = { hearts:false, memory:false, letter:false };
+  function updateProgress(){
+    progressDotsEl.textContent = [progress.hearts, progress.memory, progress.letter].map(v => v ? '🔓' : '🔒').join('');
+  }
+
+  /* ---- generic unlock ---- */
+  function unlockSection(id){
+    const el = document.getElementById(id);
+    el.classList.add('unlocked');
+    setTimeout(() => el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block:'start' }), 600);
+  }
+
+  /* ---- polaroid tilt + easter egg ---- */
+  const polaroid = document.getElementById('polaroid');
+  const polaroidSecret = document.getElementById('polaroidSecret');
+  const secretLines = [
+    "okay fine, that's not a real photo, I never uploaded one",
+    "still not a real photo. persistence noted though",
+    "alright, truth: I just didn't want to pick a favorite one",
+    "last one — happy raksha bandhan, seriously, go finish the page 🩷"
+  ];
+  let polaroidTaps = 0;
+  polaroid.addEventListener('click', () => {
+    polaroidTaps++;
+    if (polaroidTaps <= secretLines.length){
+      polaroidSecret.textContent = secretLines[polaroidTaps-1];
+      polaroidSecret.classList.add('show');
+    }
+  });
+  polaroid.addEventListener('mousemove', (e) => {
+    if (reduceMotion) return;
+    const r = polaroid.getBoundingClientRect();
+    const px = (e.clientX - r.left)/r.width - 0.5;
+    const py = (e.clientY - r.top)/r.height - 0.5;
+    polaroid.style.transform = `rotate(-6deg) rotateX(${(-py*10).toFixed(2)}deg) rotateY(${(px*10).toFixed(2)}deg)`;
+  });
+  polaroid.addEventListener('mouseleave', () => { polaroid.style.transform = 'rotate(-6deg)'; });
+
+  /* ---- sister picker ---- */
+  const themes = {
+    1: { c1:'#F2879B', c2:'#C4832B', tag:'card 01', title:'The General', desc:'Self-appointed head of operations. Approves all major family decisions. Vetoes most of mine, without a hearing.' },
+    2: { c1:'#B7E0CE', c2:'#4E9C7C', tag:'card 02', title:'The Diplomat', desc:'Negotiates every family dispute to a standstill. Wins arguments purely by outlasting everyone else in the room.' },
+    3: { c1:'#E9DBFA', c2:'#8E6FC2', tag:'card 03', title:'The Main Character', desc:'Every story somehow becomes about her, plot twist included. At this point, we just let it happen.' },
+    4: { c1:'#FFD3DE', c2:'#D9A441', tag:'card 04', title:'The Wildcard', desc:'Unpredictable. Occasionally feral. Always, somehow, immediately and fully forgiven.' },
+  };
+  const buttons = document.querySelectorAll('.pick-btn');
+  const archetype = document.getElementById('archetype');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const t = themes[btn.dataset.n];
+      document.documentElement.style.setProperty('--rose', t.c1);
+      document.documentElement.style.setProperty('--gold-deep', t.c2);
+      document.getElementById('arch-tag').textContent = t.tag;
+      document.getElementById('arch-title').textContent = t.title;
+      document.getElementById('arch-desc').textContent = t.desc;
+      archetype.classList.add('show');
+    });
+  });
+
+  /* ---- flip cards (truths) ---- */
+  document.querySelectorAll('.board .flip-card').forEach(card => {
+    card.addEventListener('click', () => card.classList.toggle('flipped'));
+  });
+
+  /* ---- group chat feed (reveals as scrolled into view) ---- */
+  const chatFeed = document.getElementById('chatFeed');
+  const chatMessages = [
+    { who:'them', name:'Sister', text:"did you eat my leftovers again" },
+    { who:'me', name:'Me', text:"define 'again'" },
+    { who:'them', name:'Sister', text:"he definitely did" },
+    { who:'them', name:'Sister', text:"typical honestly" },
+    { who:'me', name:'Me', text:"in my defense, they looked lonely in there" },
+    { who:'me', name:'Me', text:"anyway happy raksha bandhan, made you a whole website, we're even now right" },
+    { who:'them', name:'Sister', text:"absolutely not. bring food." },
+  ];
+  chatMessages.forEach(m => {
+    const row = document.createElement('div');
+    row.className = 'chat-row ' + (m.who === 'me' ? 'me' : 'them');
+    row.innerHTML = '<div class="chat-bubble"><span class="chat-sender">'+m.name+'</span>'+m.text+'</div>';
+    chatFeed.appendChild(row);
+  });
+  const chatObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting){
+        const rows = document.querySelectorAll('.chat-row');
+        rows.forEach((row, i) => { setTimeout(() => row.classList.add('in'), reduceMotion ? 0 : i*260); });
+        chatObs.disconnect();
+      }
+    });
+  }, { threshold:0.3 });
+  chatObs.observe(chatFeed);
+
+  /* ---- GATE A: catch the hearts ---- */
+  const catchZone = document.getElementById('catchZone');
+  const gateAStatus = document.getElementById('gateAStatus');
+  let caught = 0;
+  let heartsDone = false;
+  let heartInterval = null;
+  const heartEmojis = ['💗','💖','💕','🩷'];
+
+  function spawnHeart(){
+    if (heartsDone) return;
+    const h = document.createElement('div');
+    h.className = 'floating-heart';
+    h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+    h.style.left = (8 + Math.random()*78) + '%';
+    h.style.setProperty('--driftX', (Math.random()*60-30) + 'px');
+    h.style.animationDuration = (3.2 + Math.random()*1.6) + 's';
+    h.addEventListener('animationend', () => h.remove());
+    h.addEventListener('click', () => {
+      if (heartsDone) return;
+      h.remove();
+      caught++;
+      gateAStatus.textContent = caught + ' / 5 caught';
+      if (caught >= 5){
+        heartsDone = true;
+        clearInterval(heartInterval);
+        catchZone.querySelectorAll('.floating-heart').forEach(el => el.remove());
+        gateAStatus.textContent = '🔓 Unlocked!';
+        gateAStatus.classList.add('done');
+        progress.hearts = true; updateProgress();
+        unlockSection('truthsSection');
+      }
+    });
+    catchZone.appendChild(h);
+  }
+  const gateAObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !heartsDone && !heartInterval){ heartInterval = setInterval(spawnHeart, 850); }
+      else if (!e.isIntersecting && heartInterval){ clearInterval(heartInterval); heartInterval = null; }
+    });
+  }, { threshold:0.3 });
+  gateAObs.observe(catchZone);
+
+  /* ---- GATE B: memory match ---- */
+  const mmGrid = document.getElementById('mmGrid');
+  const gateBStatus = document.getElementById('gateBStatus');
+  const mmValues = ['🪢','🪢','🍬','🍬','💝','💝'];
+  mmValues.sort(() => Math.random()-0.5);
+  let firstCard = null, mmLock = false, matchedPairs = 0, memoryDone = false;
+  mmValues.forEach((val) => {
+    const card = document.createElement('div');
+    card.className = 'mm-card';
+    card.dataset.val = val;
+    card.innerHTML = '<div class="mm-inner"><div class="mm-face mm-front">?</div><div class="mm-face mm-back">'+val+'</div></div>';
+    card.addEventListener('click', () => {
+      if (memoryDone || mmLock || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+      card.classList.add('flipped');
+      if (!firstCard){ firstCard = card; return; }
+      mmLock = true;
+      if (firstCard.dataset.val === card.dataset.val){
+        firstCard.classList.add('matched'); card.classList.add('matched');
+        firstCard = null; mmLock = false; matchedPairs++;
+        gateBStatus.textContent = matchedPairs + ' / 3 matched';
+        if (matchedPairs >= 3){
+          memoryDone = true;
+          gateBStatus.textContent = '🔓 Unlocked!';
+          gateBStatus.classList.add('done');
+          progress.memory = true; updateProgress();
+          unlockSection('letterSection');
+        }
+      } else {
+        setTimeout(() => {
+          firstCard.classList.remove('flipped'); card.classList.remove('flipped');
+          firstCard = null; mmLock = false;
+        }, 800);
+      }
+    });
+    mmGrid.appendChild(card);
+  });
+
+  /* ---- envelope / letter -> unlocks gifts ---- */
+  const envelope = document.getElementById('envelope');
+  const sealBtn = document.getElementById('sealBtn');
+  const letterFull = document.getElementById('letterFull');
+  sealBtn.addEventListener('click', () => {
+    envelope.classList.add('open');
+    setTimeout(() => { letterFull.classList.add('show'); }, 500);
+    progress.letter = true; updateProgress();
+    unlockSection('giftsSection');
+  });
+
+  /* ---- gift vault ---- */
+  const vaultList = document.getElementById('vaultList');
+  const vaultItems = document.getElementById('vaultItems');
+  function addToVault(text){
+    const c = document.createElement('div');
+    c.className = 'coupon';
+    c.innerHTML = '<span class="stamp">redeemable</span>' + text;
+    vaultItems.appendChild(c);
+    vaultList.style.display = 'block';
+  }
+
+  /* ---- count-up stats ---- */
+  const counters = document.querySelectorAll('.stat-num[data-count]');
+  const countUp = (el) => {
+    const target = parseInt(el.dataset.count, 10);
+    const suffix = el.dataset.suffix || '';
+    const dur = reduceMotion ? 0 : 1200;
+    const start = performance.now();
+    const step = (now) => {
+      const p = dur === 0 ? 1 : Math.min((now-start)/dur, 1);
+      const eased = 1 - Math.pow(1-p, 3);
+      el.textContent = Math.floor(eased*target) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting){ countUp(e.target); obs.unobserve(e.target); } });
+  }, { threshold:0.5 });
+  counters.forEach(c => obs.observe(c));
+
+  const errStat = document.getElementById('errorStat');
+  const errObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting){ setTimeout(()=>{ errStat.textContent='error 404'; }, 500); errObs.unobserve(e.target); } });
+  }, { threshold:0.5 });
+  errObs.observe(errStat);
+
+  /* ---- scroll thread ---- */
+  const fill = document.getElementById('threadFill');
+  const tassel = document.getElementById('tassel');
+  const railLen = 3000;
+  let tied = false;
+  function updateThread(){
+    const h = document.documentElement;
+    const scrollTop = h.scrollTop || document.body.scrollTop;
+    const scrollH = h.scrollHeight - h.clientHeight;
+    const pct = scrollH > 0 ? Math.min(scrollTop/scrollH, 1) : 0;
+    fill.style.strokeDashoffset = railLen - (railLen*pct);
+    tassel.style.top = (pct*96) + '%';
+    if (pct > 0.98 && !tied){ tied = true; tassel.textContent = '🎀'; burstConfetti(0.5); }
+  }
+  window.addEventListener('scroll', updateThread, { passive:true });
+  updateThread();
+
+  /* ---- tie button ---- */
+  const tieBtn = document.getElementById('tieBtn');
+  const revealMsg = document.getElementById('revealMsg');
+  tieBtn.addEventListener('click', () => {
+    revealMsg.classList.add('show');
+    burstConfetti(0.5);
+    tieBtn.disabled = true;
+    tieBtn.style.opacity = '0.6';
+    tieBtn.textContent = 'Tied ✓';
+  });
+
+  /* ---- gift wheel ---- */
+  const wheelSvg = document.getElementById('wheelSvg');
+  const segEmoji = ['👑','🍕','🎬','🛍️','🎀','📞','🫶','😈'];
+  const segTexts = [
+    "One 'you're right, I'm wrong' pass — redeemable during any argument, no eye-rolling included.",
+    "One free meal out, my treat, you pick the place, I pretend not to check the bill.",
+    "One movie night, my remote privileges fully surrendered, chick flicks included, no complaints allowed.",
+    "One shopping trip chauffeur & bag-carrier, zero commentary on the total.",
+    "First pick of sweets this Rakhi, no negotiations, no 'just one bite' from me.",
+    "One emergency call, any hour, no questions asked, ringer stays on for you specifically.",
+    "One 'I'll cover for you' favor, redeemable once, use it wisely, use it well.",
+    "One embarrassing childhood story stays buried forever — my silence, fully guaranteed.",
+  ];
+  const wheelColors = ['#F2879B','#FFD3DE','#E9DBFA','#B7E0CE','#FCE3C6','#D9A441','#F2879B','#E9DBFA'];
+  (function buildWheel(){
+    const cx=100, cy=100, r=96;
+    let svgContent = '';
+    for (let i=0;i<8;i++){
+      const a0 = (i*45 - 90) * Math.PI/180;
+      const a1 = ((i+1)*45 - 90) * Math.PI/180;
+      const x0 = cx + r*Math.cos(a0), y0 = cy + r*Math.sin(a0);
+      const x1 = cx + r*Math.cos(a1), y1 = cy + r*Math.sin(a1);
+      svgContent += `<path d="M${cx},${cy} L${x0.toFixed(2)},${y0.toFixed(2)} A${r},${r} 0 0,1 ${x1.toFixed(2)},${y1.toFixed(2)} Z" fill="${wheelColors[i]}" stroke="#FFFBF6" stroke-width="2"/>`;
+      const mid = (i*45 + 22.5 - 90) * Math.PI/180;
+      const ex = cx + (r*0.68)*Math.cos(mid), ey = cy + (r*0.68)*Math.sin(mid);
+      svgContent += `<text x="${ex.toFixed(2)}" y="${ey.toFixed(2)}" font-size="18" text-anchor="middle" dominant-baseline="middle">${segEmoji[i]}</text>`;
+    }
+    svgContent += `<circle cx="${cx}" cy="${cy}" r="14" fill="#452B45"/>`;
+    wheelSvg.innerHTML = svgContent;
+  })();
+  const spinBtn = document.getElementById('spinBtn');
+  const wheelResult = document.getElementById('wheelResult');
+  let currentRotation = 0;
+  let spunOnce = false;
+  spinBtn.addEventListener('click', () => {
+    spinBtn.disabled = true;
+    wheelResult.classList.remove('show');
+    const idx = Math.floor(Math.random()*8);
+    const targetMod = (360 - (idx*45 + 22.5) + 360) % 360;
+    const delta = ((targetMod - (currentRotation % 360)) + 360) % 360;
+    const spins = reduceMotion ? 0 : 5*360;
+    currentRotation += spins + delta;
+    wheelSvg.style.transform = `rotate(${currentRotation}deg)`;
+    setTimeout(() => {
+      wheelResult.textContent = 'You won: ' + segTexts[idx];
+      wheelResult.classList.add('show');
+      spinBtn.disabled = false;
+      spinBtn.textContent = spunOnce ? 'Spin again' : 'Spin it';
+      spunOnce = true;
+      burstConfetti(0.55);
+      addToVault(segTexts[idx]);
+    }, reduceMotion ? 50 : 3450);
+  });
+
+  /* ---- scratch card ---- */
+  const scratchCanvas = document.getElementById('scratchCanvas');
+  const sctx = scratchCanvas.getContext('2d');
+  let scratchRevealed = false;
+  const scratchGift = "Redeemable anytime: one full day of me doing whatever you want, zero arguments, zero sarcasm (best effort).";
+
+  function initScratch(){
+    const box = scratchCanvas.parentElement.getBoundingClientRect();
+    scratchCanvas.width = box.width;
+    scratchCanvas.height = box.height;
+    const grad = sctx.createLinearGradient(0,0,box.width,box.height);
+    grad.addColorStop(0, '#E7BB63');
+    grad.addColorStop(1, '#D9A441');
+    sctx.fillStyle = grad;
+    sctx.fillRect(0,0,box.width,box.height);
+    sctx.fillStyle = 'rgba(255,255,255,.85)';
+    sctx.font = '700 16px Poppins, sans-serif';
+    sctx.textAlign = 'center';
+    sctx.fillText('✨ scratch here ✨', box.width/2, box.height/2);
+    scratchCanvas.style.opacity = '1';
+  }
+  initScratch();
+  window.addEventListener('resize', () => { if (!scratchRevealed) initScratch(); });
+
+  let scratching = false;
+  function scratchAt(x,y){
+    sctx.globalCompositeOperation = 'destination-out';
+    sctx.beginPath();
+    sctx.arc(x,y, reduceMotion ? 60 : 22, 0, Math.PI*2);
+    sctx.fill();
+  }
+  function getPos(evt){
+    const rect = scratchCanvas.getBoundingClientRect();
+    const cx = evt.touches ? evt.touches[0].clientX : evt.clientX;
+    const cy = evt.touches ? evt.touches[0].clientY : evt.clientY;
+    return { x: cx-rect.left, y: cy-rect.top };
+  }
+  function checkRevealed(){
+    if (scratchRevealed) return;
+    const data = sctx.getImageData(0,0,scratchCanvas.width,scratchCanvas.height).data;
+    let transparent = 0;
+    for (let i=3; i<data.length; i+=40){ if (data[i] < 60) transparent++; }
+    const total = data.length/40;
+    if (transparent/total > 0.45 || reduceMotion){
+      scratchRevealed = true;
+      scratchCanvas.style.opacity = '0';
+      burstConfetti(0.65);
+      addToVault(scratchGift);
+      setTimeout(() => { sctx.clearRect(0,0,scratchCanvas.width,scratchCanvas.height); }, 650);
+    }
+  }
+  scratchCanvas.addEventListener('pointerdown', (e) => { scratching = true; const p = getPos(e); scratchAt(p.x,p.y); });
+  scratchCanvas.addEventListener('pointermove', (e) => { if (!scratching || scratchRevealed) return; const p = getPos(e); scratchAt(p.x,p.y); });
+  window.addEventListener('pointerup', () => { if (scratching){ scratching = false; checkRevealed(); } });
+  scratchCanvas.addEventListener('pointerup', checkRevealed);
+
+  updateProgress();
+})();
+</script>
+
+</body>
+</html>
