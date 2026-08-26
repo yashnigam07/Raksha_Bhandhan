@@ -1,8 +1,22 @@
+Skip to main content
+
+
+
+
+
+
+
+
+
+
+rakhi-pinspired.html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A private Pinterest-style board for Raksha Bandhan — games, letter, and gifts for four sisters.">
 <title>rakhi.pinspired — a board for my 4 favorite headaches</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,15 +38,17 @@
     --shadow: 0 22px 48px -18px rgba(58,30,44,.30);
     --shadow-sm: 0 10px 26px -12px rgba(58,30,44,.24);
     --radius: 22px;
+    --ease: cubic-bezier(.22,.8,.2,1);
   }
   *{ box-sizing:border-box; }
   html{ scroll-behavior:smooth; }
-  body{ margin:0; background:var(--cream); color:var(--plum); font-family:'Poppins',sans-serif; overflow-x:hidden; }
+  body{ margin:0; background:var(--cream); color:var(--plum); font-family:'Poppins',sans-serif; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
   ::selection{ background:var(--blush); color:var(--plum); }
   h1,h2,h3{ font-family:'Fraunces',serif; margin:0; }
   .script{ font-family:'Kalam',cursive; }
   .chrome{ font-family:'Baloo 2',sans-serif; }
-  :focus-visible{ outline:3px solid var(--plum); outline-offset:3px; border-radius:8px; }
+  :focus-visible{ outline:3px solid var(--pin-red-deep); outline-offset:3px; border-radius:8px; }
+  button{ font:inherit; }
   img,button{ -webkit-tap-highlight-color:transparent; }
 
   /* ================= AMBIENT BLOBS ================= */
@@ -58,34 +74,42 @@
   .toast.sys .ic{ background:var(--plum); }
 
   /* ================= TOP NAV ================= */
-  .pin-nav{ position:sticky; top:0; z-index:40; background:rgba(255,248,243,.86); backdrop-filter:blur(14px); border-bottom:1px solid rgba(58,30,44,.08); }
-  .pin-nav-inner{ max-width:1180px; margin:0 auto; padding:.75rem 6vw; display:flex; align-items:center; gap:1rem; }
-  .pin-logo{ display:flex; align-items:center; gap:.4rem; font-family:'Baloo 2',sans-serif; font-weight:800; font-size:1.15rem; color:var(--pin-red-deep); flex-shrink:0; }
+  .pin-nav{ position:sticky; top:0; z-index:40; background:rgba(255,248,243,.88); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border-bottom:1px solid rgba(58,30,44,.08); }
+  .pin-nav-inner{ max-width:1180px; margin:0 auto; padding:.7rem 6vw; display:flex; align-items:center; gap:.85rem; }
+  .pin-logo{ display:flex; align-items:center; gap:.4rem; font-family:'Baloo 2',sans-serif; font-weight:800; font-size:1.12rem; color:var(--pin-red-deep); flex-shrink:0; }
   .pin-logo .mark{ width:30px; height:30px; border-radius:50%; background:var(--pin-red); color:#fff; display:flex; align-items:center; justify-content:center; font-size:.95rem; box-shadow:var(--shadow-sm); }
   .pin-search{ flex:1; max-width:520px; position:relative; }
-  .pin-search input{ width:100%; border:none; background:var(--paper); border-radius:999px; padding:.65rem 1.2rem; font-family:'Poppins',sans-serif; font-size:.85rem; color:var(--plum); box-shadow:inset 0 0 0 1.5px rgba(58,30,44,.08); }
+  .pin-search input{ width:100%; border:none; background:var(--paper); border-radius:999px; padding:.62rem 1.15rem; font-family:'Poppins',sans-serif; font-size:.84rem; color:var(--plum); box-shadow:inset 0 0 0 1.5px rgba(58,30,44,.08); transition:box-shadow .2s ease; }
+  .pin-search input:focus{ outline:none; box-shadow:inset 0 0 0 2px var(--pin-red); }
   .pin-search input::placeholder{ color:var(--plum-soft); transition:opacity .3s ease; }
   .pin-search input.fade::placeholder{ opacity:0; }
-  .nav-right{ display:flex; align-items:center; gap:.6rem; margin-left:auto; position:relative; }
-  .avatar-stack{ display:flex; margin-right:.2rem; }
-  .avatar-stack span{ width:30px; height:30px; border-radius:50%; background:var(--lavender); border:2px solid var(--cream); display:flex; align-items:center; justify-content:center; font-size:.85rem; margin-left:-9px; }
+  .nav-right{ display:flex; align-items:center; gap:.55rem; margin-left:auto; position:relative; }
+  .avatar-stack{ display:flex; margin-right:.15rem; }
+  .avatar-stack span{ width:30px; height:30px; border-radius:50%; background:var(--lavender); border:2px solid var(--cream); display:flex; align-items:center; justify-content:center; font-size:.85rem; margin-left:-9px; transition:transform .2s ease; }
   .avatar-stack span:first-child{ margin-left:0; }
+  .avatar-stack:hover span{ transform:translateY(-2px); }
   .bell-wrap{ position:relative; }
-  .bell-btn{ width:38px; height:38px; border-radius:50%; border:none; background:var(--paper); box-shadow:var(--shadow-sm); font-size:1.05rem; cursor:pointer; position:relative; display:flex; align-items:center; justify-content:center; }
+  .bell-btn{ width:38px; height:38px; border-radius:50%; border:none; background:var(--paper); box-shadow:var(--shadow-sm); font-size:1.05rem; cursor:pointer; position:relative; display:flex; align-items:center; justify-content:center; transition:transform .2s ease; }
+  .bell-btn:hover{ transform:scale(1.06); }
   .bell-dot{ position:absolute; top:2px; right:2px; width:9px; height:9px; border-radius:50%; background:var(--pin-red); animation:pulseDot 1.8s ease-in-out infinite; }
   @keyframes pulseDot{ 0%,100%{ box-shadow:0 0 0 0 rgba(226,53,107,.55);} 50%{ box-shadow:0 0 0 6px rgba(226,53,107,0);} }
-  .bell-panel{ position:absolute; top:48px; right:0; width:270px; background:var(--paper); border-radius:16px; box-shadow:var(--shadow); padding:.6rem; opacity:0; transform:translateY(-8px); pointer-events:none; transition:opacity .25s ease, transform .25s ease; z-index:50; }
+  .bell-panel{ position:absolute; top:48px; right:0; width:min(280px, calc(100vw - 2rem)); background:var(--paper); border-radius:16px; box-shadow:var(--shadow); padding:.55rem; opacity:0; transform:translateY(-8px); pointer-events:none; transition:opacity .25s var(--ease), transform .25s var(--ease); z-index:50; }
   .bell-panel.show{ opacity:1; transform:translateY(0); pointer-events:auto; }
   .bell-item{ display:flex; gap:.55rem; align-items:flex-start; padding:.55rem .5rem; border-radius:10px; font-size:.78rem; line-height:1.35; }
   .bell-item:hover{ background:var(--paper-tint); }
   .bell-item .dotmini{ width:7px; height:7px; border-radius:50%; background:var(--pin-red); margin-top:.35rem; flex-shrink:0; }
+  @media (max-width:520px){
+    .pin-search{ display:none; }
+    .avatar-stack{ display:none; }
+  }
 
   /* ================= BOARD BAR ================= */
   .board-bar{ max-width:1180px; margin:0 auto; padding:1.3rem 6vw 0; display:flex; flex-wrap:wrap; align-items:center; gap:.8rem 1.2rem; position:relative; z-index:2; }
   .board-bar h2{ font-size:1.5rem; }
   .board-meta{ font-size:.82rem; color:var(--plum-soft); }
-  .follow-fake{ margin-left:auto; background:var(--plum); color:#fff; border:none; border-radius:999px; padding:.55rem 1.3rem; font-family:'Baloo 2',sans-serif; font-weight:700; font-size:.85rem; cursor:pointer; box-shadow:var(--shadow-sm); }
-  #progressPins{ letter-spacing:2px; font-size:.85rem; }
+  .follow-fake{ margin-left:auto; background:var(--plum); color:#fff; border:none; border-radius:999px; padding:.55rem 1.25rem; font-family:'Baloo 2',sans-serif; font-weight:700; font-size:.85rem; cursor:pointer; box-shadow:var(--shadow-sm); transition:transform .2s ease, background .2s ease; }
+  .follow-fake:hover{ transform:scale(1.03); background:#2a1520; }
+  #progressPins{ letter-spacing:2px; font-size:.9rem; user-select:none; }
 
   /* ================= PIN CARD PRIMITIVES ================= */
   .pin-card{ position:relative; background:var(--paper); border-radius:var(--radius); box-shadow:var(--shadow-sm); }
@@ -156,8 +180,9 @@
   .mm-card.matched .mm-back{ box-shadow:0 0 0 3px var(--pin-red-deep), var(--shadow-sm); }
 
   /* ================= LOCKED SECTIONS ================= */
-  .locked-section .lock-overlay{ position:absolute; inset:0; z-index:4; display:flex; align-items:center; justify-content:center; text-align:center; padding:2rem; font-family:'Kalam',cursive; font-size:1.1rem; color:var(--plum-soft); background:rgba(255,248,243,.55); border-radius:22px; transition:opacity .6s ease; }
-  .locked-section .locked-content{ filter:blur(7px); opacity:.55; pointer-events:none; user-select:none; transition:filter .7s ease, opacity .7s ease; }
+  .locked-section{ position:relative; }
+  .locked-section .lock-overlay{ position:absolute; inset:0; z-index:4; display:flex; align-items:center; justify-content:center; text-align:center; padding:2rem; font-family:'Kalam',cursive; font-size:1.08rem; color:var(--plum-soft); background:rgba(255,248,243,.58); border-radius:22px; transition:opacity .6s ease; backdrop-filter:blur(2px); }
+  .locked-section .locked-content{ filter:blur(7px); opacity:.52; pointer-events:none; user-select:none; transition:filter .7s ease, opacity .7s ease; }
   .locked-section.unlocked .lock-overlay{ opacity:0; pointer-events:none; }
   .locked-section.unlocked .locked-content{ filter:none; opacity:1; pointer-events:auto; user-select:auto; }
 
@@ -311,7 +336,7 @@
     <div class="nav-right">
       <div class="avatar-stack" aria-hidden="true"><span>🎖️</span><span>🕊️</span><span>🎬</span><span>🃏</span></div>
       <div class="bell-wrap">
-        <button class="bell-btn" id="bellBtn" aria-label="Notifications"><span class="bell-dot"></span>🔔</button>
+        <button class="bell-btn" id="bellBtn" aria-label="Notifications" aria-expanded="false" aria-controls="bellPanel"><span class="bell-dot" aria-hidden="true"></span>🔔</button>
         <div class="bell-panel chrome" id="bellPanel">
           <div class="bell-item"><span class="dotmini"></span>Your board “rakhi 2026” got 12 new saves</div>
           <div class="bell-item"><span class="dotmini"></span>Someone followed “unconditional chaos”</div>
@@ -672,8 +697,24 @@
   /* ---- bell panel ---- */
   const bellBtn = document.getElementById('bellBtn');
   const bellPanel = document.getElementById('bellPanel');
-  bellBtn.addEventListener('click', (e) => { e.stopPropagation(); bellPanel.classList.toggle('show'); });
-  document.addEventListener('click', (e) => { if (!e.target.closest('.bell-wrap')) bellPanel.classList.remove('show'); });
+  bellBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = bellPanel.classList.toggle('show');
+    bellBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.bell-wrap')) {
+      bellPanel.classList.remove('show');
+      bellBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && bellPanel.classList.contains('show')) {
+      bellPanel.classList.remove('show');
+      bellBtn.setAttribute('aria-expanded', 'false');
+      bellBtn.focus();
+    }
+  });
 
   /* ---- fake follow button ---- */
   document.getElementById('followFakeBtn').addEventListener('click', () => showToast('You already are. It\'s in the blood.', true));
@@ -748,7 +789,13 @@
 
   /* ---- flip cards (truths) ---- */
   document.querySelectorAll('.board .flip-card').forEach(card => {
-    card.addEventListener('click', () => card.classList.toggle('flipped'));
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    const flip = () => card.classList.toggle('flipped');
+    card.addEventListener('click', flip);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }
+    });
   });
   /* ---- pin badges on truths flip cards + stats ---- */
   document.querySelectorAll('#truthsBoard .flip-front').forEach((el,i) => {
@@ -815,11 +862,13 @@
       if (caught >= 5){
         heartsDone = true;
         clearInterval(heartInterval);
+        heartInterval = null;
         catchZone.querySelectorAll('.floating-heart').forEach(el => el.remove());
         gateAStatus.textContent = '📌 Unlocked!';
         gateAStatus.classList.add('done');
         progress.hearts = true; updateProgress();
         unlockSection('truthsSection');
+        showToast('Board unlocked — truths revealed', true);
       }
     });
     catchZone.appendChild(h);
@@ -858,6 +907,7 @@
           gateBStatus.classList.add('done');
           progress.memory = true; updateProgress();
           unlockSection('letterSection');
+          showToast('Letter unlocked — open the seal', true);
         }
       } else {
         setTimeout(() => {
@@ -873,11 +923,16 @@
   const envelope = document.getElementById('envelope');
   const sealBtn = document.getElementById('sealBtn');
   const letterFull = document.getElementById('letterFull');
+  let letterOpened = false;
   sealBtn.addEventListener('click', () => {
+    if (letterOpened) return;
+    letterOpened = true;
     envelope.classList.add('open');
     setTimeout(() => { letterFull.classList.add('show'); }, 500);
     progress.letter = true; updateProgress();
     unlockSection('giftsSection');
+    showToast('Gifts unlocked — spin & scratch', true);
+    sealBtn.setAttribute('aria-disabled', 'true');
   });
 
   /* ---- gift vault ---- */
@@ -963,7 +1018,10 @@
   const wheelResult = document.getElementById('wheelResult');
   let currentRotation = 0;
   let spunOnce = false;
+  let spinning = false;
   spinBtn.addEventListener('click', () => {
+    if (spinning) return;
+    spinning = true;
     spinBtn.disabled = true;
     wheelResult.classList.remove('show');
     const idx = Math.floor(Math.random()*8);
@@ -978,6 +1036,7 @@
       spinBtn.disabled = false;
       spinBtn.textContent = spunOnce ? 'Spin again' : 'Spin it';
       spunOnce = true;
+      spinning = false;
       burstConfetti(0.55);
       addToVault(segTexts[idx]);
     }, reduceMotion ? 50 : 3450);
@@ -991,8 +1050,12 @@
 
   function initScratch(){
     const box = scratchCanvas.parentElement.getBoundingClientRect();
-    scratchCanvas.width = box.width;
-    scratchCanvas.height = box.height;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    scratchCanvas.width = Math.max(1, Math.floor(box.width * dpr));
+    scratchCanvas.height = Math.max(1, Math.floor(box.height * dpr));
+    scratchCanvas.style.width = box.width + 'px';
+    scratchCanvas.style.height = box.height + 'px';
+    sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const grad = sctx.createLinearGradient(0,0,box.width,box.height);
     grad.addColorStop(0, '#F0C475');
     grad.addColorStop(1, '#E7A33F');
@@ -1001,11 +1064,17 @@
     sctx.fillStyle = 'rgba(255,255,255,.85)';
     sctx.font = '700 16px Poppins, sans-serif';
     sctx.textAlign = 'center';
+    sctx.textBaseline = 'middle';
     sctx.fillText('✨ scratch here ✨', box.width/2, box.height/2);
     scratchCanvas.style.opacity = '1';
   }
   initScratch();
-  window.addEventListener('resize', () => { if (!scratchRevealed) initScratch(); });
+  let resizeScratchTimer;
+  window.addEventListener('resize', () => {
+    if (scratchRevealed) return;
+    clearTimeout(resizeScratchTimer);
+    resizeScratchTimer = setTimeout(initScratch, 120);
+  }, { passive: true });
 
   let scratching = false;
   function scratchAt(x,y){
@@ -1031,6 +1100,7 @@
       scratchCanvas.style.opacity = '0';
       burstConfetti(0.65);
       addToVault(scratchGift);
+      showToast('Bonus gift claimed 🎁', true);
       setTimeout(() => { sctx.clearRect(0,0,scratchCanvas.width,scratchCanvas.height); }, 650);
     }
   }
