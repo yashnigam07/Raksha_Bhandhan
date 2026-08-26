@@ -3,103 +3,148 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Raksha Bandhan</title>
+<title>rakhi.pinspired — a board for my 4 favorite headaches</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=Kalam:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=Baloo+2:wght@500;600;700;800&family=Kalam:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --cream:#FFFBF6;
-    --paper:#FFF3EC;
-    --paper-2:#FCEFFB;
-    --blush:#FFD3DE;
-    --lavender:#E9DBFA;
-    --rose:#F2879B;
-    --gold:#D9A441;
-    --gold-deep:#C4832B;
-    --plum:#452B45;
-    --plum-soft:#8A719A;
-    --shadow: 0 20px 45px -18px rgba(69,43,69,0.28);
-    --shadow-sm: 0 10px 24px -12px rgba(69,43,69,0.25);
+    --cream:#FFF8F3;
+    --paper:#FFFFFF;
+    --paper-tint:#FFF1F5;
+    --paper-lav:#F6F1FF;
+    --pin-red:#E2356B;
+    --pin-red-deep:#B81D53;
+    --blush:#FFD3E1;
+    --lavender:#E6D9FF;
+    --butter:#FFE7AE;
+    --gold:#E7A33F;
+    --plum:#3A1E2C;
+    --plum-soft:#8B6B7C;
+    --shadow: 0 22px 48px -18px rgba(58,30,44,.30);
+    --shadow-sm: 0 10px 26px -12px rgba(58,30,44,.24);
+    --radius: 22px;
   }
   *{ box-sizing:border-box; }
   html{ scroll-behavior:smooth; }
-  body{ margin:0; background:var(--cream); color:var(--plum); font-family:'Poppins', sans-serif; overflow-x:hidden; }
+  body{ margin:0; background:var(--cream); color:var(--plum); font-family:'Poppins',sans-serif; overflow-x:hidden; }
   ::selection{ background:var(--blush); color:var(--plum); }
-  h1,h2,h3{ font-family:'Fraunces', serif; margin:0; font-weight:700; }
-  .script{ font-family:'Kalam', cursive; }
-  :focus-visible{ outline:3px solid var(--plum); outline-offset:4px; border-radius:6px; }
+  h1,h2,h3{ font-family:'Fraunces',serif; margin:0; }
+  .script{ font-family:'Kalam',cursive; }
+  .chrome{ font-family:'Baloo 2',sans-serif; }
+  :focus-visible{ outline:3px solid var(--plum); outline-offset:3px; border-radius:8px; }
+  img,button{ -webkit-tap-highlight-color:transparent; }
 
-  .blob{ position:fixed; border-radius:50%; filter:blur(75px); opacity:0.4; z-index:0; pointer-events:none; animation:drift 24s ease-in-out infinite; }
-  .blob.b1{ width:420px; height:420px; background:var(--blush); top:-120px; left:-110px; animation-duration:27s; }
-  .blob.b2{ width:380px; height:380px; background:var(--lavender); bottom:5%; right:-140px; animation-duration:31s; animation-delay:-6s; }
-  .blob.b3{ width:280px; height:280px; background:#FCE3C6; top:42%; left:58%; animation-duration:23s; animation-delay:-11s; }
+  /* ================= AMBIENT BLOBS ================= */
+  .blob{ position:fixed; border-radius:50%; filter:blur(80px); opacity:.38; z-index:0; pointer-events:none; animation:drift 26s ease-in-out infinite; }
+  .blob.b1{ width:440px; height:440px; background:var(--blush); top:-130px; left:-120px; }
+  .blob.b2{ width:400px; height:400px; background:var(--lavender); bottom:4%; right:-150px; animation-delay:-8s; }
+  .blob.b3{ width:280px; height:280px; background:var(--butter); top:46%; left:56%; animation-delay:-14s; }
   @keyframes drift{ 0%,100%{transform:translate(0,0) scale(1);} 33%{transform:translate(30px,-40px) scale(1.08);} 66%{transform:translate(-25px,25px) scale(.95);} }
-  .sticker{ position:fixed; font-size:1.6rem; opacity:.6; z-index:1; pointer-events:none; animation:floaty 6s ease-in-out infinite; }
-  @keyframes floaty{ 0%,100%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-14px) rotate(8deg);} }
 
   main{ position:relative; z-index:2; }
-  section{ padding:6.5rem 6vw; max-width:1120px; margin:0 auto; position:relative; }
-  @media (max-width:640px){ section{ padding:4rem 6vw; } }
+  section{ padding:5.5rem 6vw; max-width:1180px; margin:0 auto; position:relative; }
+  @media (max-width:640px){ section{ padding:3.6rem 6vw; } }
 
-  .thread-rail{ position:fixed; top:0; right:18px; height:100vh; width:60px; z-index:5; pointer-events:none; }
-  @media (max-width:780px){ .thread-rail{ right:4px; width:36px; } }
-  .thread-rail svg{ width:100%; height:100%; overflow:visible; }
-  #threadPath{ fill:none; stroke:var(--plum); stroke-width:3; stroke-linecap:round; opacity:.22; }
-  #threadFill{ fill:none; stroke:var(--gold-deep); stroke-width:3; stroke-linecap:round; stroke-dasharray:3000; stroke-dashoffset:3000; }
-  .thread-tassel{ position:absolute; left:50%; transform:translateX(-50%); font-size:20px; transition:top .1s linear; }
+  /* ================= CLICK PIN-DROP ================= */
+  .click-pin{ position:fixed; z-index:80; font-size:1.1rem; pointer-events:none; animation:pinDrop .7s ease-out forwards; }
+  @keyframes pinDrop{ 0%{ transform:translate(-50%,-50%) scale(.4) rotate(-25deg); opacity:0; } 25%{ opacity:1; transform:translate(-50%,-50%) scale(1.15) rotate(4deg); } 100%{ transform:translate(-50%,-90px) scale(.8) rotate(10deg); opacity:0; } }
 
-  .board-bar{ position:relative; z-index:2; display:flex; justify-content:center; padding-top:1.6rem; }
-  .board-pill{ background:var(--paper); border:1px solid rgba(69,43,69,.08); padding:.5rem 1.2rem; border-radius:999px; font-size:.85rem; box-shadow:var(--shadow-sm); color:var(--plum-soft); display:flex; gap:.5rem; align-items:center; }
-  #progressDots{ letter-spacing:2px; }
+  /* ================= TOASTS ================= */
+  #toastStack{ position:fixed; bottom:18px; left:50%; transform:translateX(-50%); z-index:90; display:flex; flex-direction:column; gap:.6rem; align-items:center; width:100%; max-width:360px; padding:0 1rem; pointer-events:none; }
+  .toast{ pointer-events:auto; width:100%; background:var(--paper); border-radius:16px; box-shadow:var(--shadow); padding:.75rem 1rem; display:flex; align-items:center; gap:.65rem; font-size:.86rem; font-weight:500; opacity:0; transform:translateY(14px) scale(.96); transition:opacity .35s ease, transform .35s ease; }
+  .toast.in{ opacity:1; transform:translateY(0) scale(1); }
+  .toast .ic{ width:30px; height:30px; border-radius:50%; background:var(--pin-red); color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:.9rem; }
+  .toast.sys .ic{ background:var(--plum); }
 
-  .pin-card{ position:relative; background:var(--paper); border-radius:18px; box-shadow:var(--shadow-sm); }
-  .tape{ position:absolute; top:-14px; left:50%; transform:translateX(-50%) rotate(-3deg); width:70px; height:26px; background:repeating-linear-gradient(-45deg, rgba(255,255,255,.55) 0 6px, rgba(233,219,250,.75) 6px 12px); border:1px solid rgba(255,255,255,.6); box-shadow:0 3px 6px rgba(69,43,69,.12); }
+  /* ================= TOP NAV ================= */
+  .pin-nav{ position:sticky; top:0; z-index:40; background:rgba(255,248,243,.86); backdrop-filter:blur(14px); border-bottom:1px solid rgba(58,30,44,.08); }
+  .pin-nav-inner{ max-width:1180px; margin:0 auto; padding:.75rem 6vw; display:flex; align-items:center; gap:1rem; }
+  .pin-logo{ display:flex; align-items:center; gap:.4rem; font-family:'Baloo 2',sans-serif; font-weight:800; font-size:1.15rem; color:var(--pin-red-deep); flex-shrink:0; }
+  .pin-logo .mark{ width:30px; height:30px; border-radius:50%; background:var(--pin-red); color:#fff; display:flex; align-items:center; justify-content:center; font-size:.95rem; box-shadow:var(--shadow-sm); }
+  .pin-search{ flex:1; max-width:520px; position:relative; }
+  .pin-search input{ width:100%; border:none; background:var(--paper); border-radius:999px; padding:.65rem 1.2rem; font-family:'Poppins',sans-serif; font-size:.85rem; color:var(--plum); box-shadow:inset 0 0 0 1.5px rgba(58,30,44,.08); }
+  .pin-search input::placeholder{ color:var(--plum-soft); transition:opacity .3s ease; }
+  .pin-search input.fade::placeholder{ opacity:0; }
+  .nav-right{ display:flex; align-items:center; gap:.6rem; margin-left:auto; position:relative; }
+  .avatar-stack{ display:flex; margin-right:.2rem; }
+  .avatar-stack span{ width:30px; height:30px; border-radius:50%; background:var(--lavender); border:2px solid var(--cream); display:flex; align-items:center; justify-content:center; font-size:.85rem; margin-left:-9px; }
+  .avatar-stack span:first-child{ margin-left:0; }
+  .bell-wrap{ position:relative; }
+  .bell-btn{ width:38px; height:38px; border-radius:50%; border:none; background:var(--paper); box-shadow:var(--shadow-sm); font-size:1.05rem; cursor:pointer; position:relative; display:flex; align-items:center; justify-content:center; }
+  .bell-dot{ position:absolute; top:2px; right:2px; width:9px; height:9px; border-radius:50%; background:var(--pin-red); animation:pulseDot 1.8s ease-in-out infinite; }
+  @keyframes pulseDot{ 0%,100%{ box-shadow:0 0 0 0 rgba(226,53,107,.55);} 50%{ box-shadow:0 0 0 6px rgba(226,53,107,0);} }
+  .bell-panel{ position:absolute; top:48px; right:0; width:270px; background:var(--paper); border-radius:16px; box-shadow:var(--shadow); padding:.6rem; opacity:0; transform:translateY(-8px); pointer-events:none; transition:opacity .25s ease, transform .25s ease; z-index:50; }
+  .bell-panel.show{ opacity:1; transform:translateY(0); pointer-events:auto; }
+  .bell-item{ display:flex; gap:.55rem; align-items:flex-start; padding:.55rem .5rem; border-radius:10px; font-size:.78rem; line-height:1.35; }
+  .bell-item:hover{ background:var(--paper-tint); }
+  .bell-item .dotmini{ width:7px; height:7px; border-radius:50%; background:var(--pin-red); margin-top:.35rem; flex-shrink:0; }
 
-  /* ---------- reveal-up entrance ---------- */
-  .reveal-up{ opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease; }
+  /* ================= BOARD BAR ================= */
+  .board-bar{ max-width:1180px; margin:0 auto; padding:1.3rem 6vw 0; display:flex; flex-wrap:wrap; align-items:center; gap:.8rem 1.2rem; position:relative; z-index:2; }
+  .board-bar h2{ font-size:1.5rem; }
+  .board-meta{ font-size:.82rem; color:var(--plum-soft); }
+  .follow-fake{ margin-left:auto; background:var(--plum); color:#fff; border:none; border-radius:999px; padding:.55rem 1.3rem; font-family:'Baloo 2',sans-serif; font-weight:700; font-size:.85rem; cursor:pointer; box-shadow:var(--shadow-sm); }
+  #progressPins{ letter-spacing:2px; font-size:.85rem; }
+
+  /* ================= PIN CARD PRIMITIVES ================= */
+  .pin-card{ position:relative; background:var(--paper); border-radius:var(--radius); box-shadow:var(--shadow-sm); }
+  .pin-badge{ position:absolute; top:-10px; right:-10px; background:var(--pin-red); color:#fff; border:none; border-radius:999px; padding:.4rem .8rem; font-family:'Baloo 2',sans-serif; font-weight:700; font-size:.74rem; box-shadow:var(--shadow-sm); cursor:pointer; display:flex; align-items:center; gap:.3rem; animation:badgeNag 2.8s ease-in-out infinite; z-index:6; }
+  @keyframes badgeNag{ 0%,78%,100%{ transform:rotate(-4deg) scale(1); } 88%{ transform:rotate(4deg) scale(1.08); } }
+  .pin-badge:hover{ animation-play-state:paused; transform:scale(1.12) rotate(0deg); }
+  .pin-stats{ position:absolute; bottom:8px; left:12px; display:flex; gap:.7rem; font-size:.7rem; color:var(--plum-soft); font-family:'Baloo 2',sans-serif; }
+
+  .reveal-up{ opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s ease; }
   .reveal-up.in{ opacity:1; transform:translateY(0); }
+  .kicker{ font-family:'Kalam',cursive; color:var(--pin-red-deep); font-size:1rem; display:block; margin-bottom:.5rem; }
+  .sec-title{ font-size:clamp(1.9rem,4.6vw,3rem); max-width:19ch; margin-bottom:2.2rem; }
 
-  /* ---------- hero ---------- */
-  .hero{ min-height:88vh; display:flex; flex-direction:column; justify-content:center; gap:2.4rem; }
+  /* ================= HERO ================= */
+  .hero{ min-height:80vh; display:flex; flex-direction:column; justify-content:center; gap:2.2rem; padding-top:3rem; }
   .hero-top{ display:flex; flex-wrap:wrap; align-items:center; gap:2.6rem; }
-  .polaroid{ background:#fff; padding:14px 14px 44px; border-radius:6px; box-shadow:var(--shadow); transform:rotate(-6deg); width:200px; flex-shrink:0; position:relative; transition:transform .15s ease-out; cursor:pointer; }
-  .polaroid .frame{ width:100%; aspect-ratio:1/1; border-radius:2px; background:linear-gradient(135deg,var(--blush),var(--lavender)); display:flex; align-items:center; justify-content:center; font-size:3.4rem; }
-  .polaroid .cap{ font-family:'Kalam',cursive; text-align:center; margin-top:.6rem; color:var(--plum-soft); font-size:.95rem; }
-  .polaroid .tape{ top:-12px; }
-  .polaroid-secret{ font-family:'Kalam',cursive; font-size:.82rem; color:var(--rose); text-align:center; margin-top:.5rem; max-width:200px; opacity:0; transform:translateY(-4px); transition:opacity .4s ease, transform .4s ease; }
-  .polaroid-secret.show{ opacity:1; transform:translateY(0); }
+  .pin-media{ position:relative; overflow:hidden; border-radius:var(--radius); width:210px; flex-shrink:0; box-shadow:var(--shadow); transform:rotate(-5deg); transition:transform .2s ease; cursor:pointer; }
+  .pin-media .frame{ width:100%; aspect-ratio:1/1; background:linear-gradient(135deg,var(--blush),var(--lavender)); display:flex; align-items:center; justify-content:center; font-size:3.6rem; }
+  .pin-media .overlay{ position:absolute; inset:0; background:linear-gradient(180deg,rgba(58,30,44,0) 42%,rgba(58,30,44,.62) 100%); opacity:0; transition:opacity .25s ease; }
+  .pin-media:hover .overlay{ opacity:1; }
+  .pin-media .savebtn{ position:absolute; top:10px; right:10px; background:var(--pin-red); color:#fff; border:none; border-radius:999px; padding:.4rem .95rem; font-family:'Baloo 2',sans-serif; font-weight:700; font-size:.78rem; opacity:0; transform:translateY(-6px); transition:all .25s ease; cursor:pointer; }
+  .pin-media:hover .savebtn{ opacity:1; transform:translateY(0); }
+  .pin-media .caption{ position:absolute; bottom:10px; left:12px; right:12px; color:#fff; font-family:'Kalam',cursive; font-size:.85rem; opacity:0; transform:translateY(6px); transition:all .25s ease .04s; }
+  .pin-media:hover .caption{ opacity:1; transform:translateY(0); }
+  .pin-secret{ font-family:'Kalam',cursive; font-size:.8rem; color:var(--pin-red-deep); text-align:center; margin-top:.5rem; max-width:210px; opacity:0; transform:translateY(-4px); transition:opacity .4s ease, transform .4s ease; }
+  .pin-secret.show{ opacity:1; transform:translateY(0); }
 
-  .eyebrow{ font-family:'Kalam', cursive; font-size:1.05rem; color:var(--rose); background:rgba(242,135,155,.14); padding:.35rem 1rem; border-radius:999px; display:inline-block; transform:rotate(-2deg); }
-  .hero h1{ font-size:clamp(2.6rem, 7.4vw, 5.4rem); line-height:1; letter-spacing:-0.01em; max-width:15ch; margin-top:1.2rem; }
-  .hero h1 .hi{ font-style:italic; font-weight:500; color:var(--gold-deep); display:block; }
-  .hero p.sub{ margin-top:1.6rem; font-size:clamp(1.02rem,2vw,1.3rem); max-width:46ch; color:var(--plum-soft); }
-  .scrolldown{ margin-top:1rem; font-size:.9rem; color:var(--plum-soft); display:flex; align-items:center; gap:.6rem; }
+  .eyebrow{ font-family:'Kalam',cursive; font-size:1.02rem; color:var(--pin-red-deep); background:rgba(226,53,107,.12); padding:.35rem 1rem; border-radius:999px; display:inline-block; transform:rotate(-2deg); }
+  .hero h1{ font-size:clamp(2.5rem,7vw,5rem); line-height:1.02; letter-spacing:-.01em; max-width:15ch; margin-top:1.1rem; font-weight:700; }
+  .hero h1 .hi{ font-style:italic; font-weight:500; color:var(--pin-red-deep); display:block; }
+  .hero p.sub{ margin-top:1.5rem; font-size:clamp(1rem,2vw,1.25rem); max-width:46ch; color:var(--plum-soft); }
+  .scrolldown{ margin-top:1rem; font-size:.86rem; color:var(--plum-soft); display:flex; align-items:center; gap:.55rem; font-family:'Baloo 2',sans-serif; }
   .arrow{ animation:bob 1.6s ease-in-out infinite; }
   @keyframes bob{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(6px);} }
 
-  .kicker{ font-family:'Kalam',cursive; color:var(--rose); font-size:1rem; margin-bottom:.6rem; display:block; }
-  .sec-title{ font-size:clamp(1.9rem, 4.6vw, 3rem); max-width:18ch; margin-bottom:2.4rem; }
-
-  /* ---------- picker ---------- */
+  /* ================= PICKER (board covers) ================= */
   .picker-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
   @media (max-width:700px){ .picker-grid{ grid-template-columns:repeat(2,1fr); } }
-  .pick-btn{ cursor:pointer; border:2px solid var(--plum); background:transparent; border-radius:18px; padding:1.2rem .8rem; font-size:1.5rem; font-weight:700; color:var(--plum); transition:all .25s ease; font-family:'Fraunces',serif; }
-  .pick-btn:hover{ background:var(--blush); border-color:var(--rose); transform:translateY(-4px); }
-  .pick-btn.active{ background:var(--rose); border-color:var(--rose); color:#fff; box-shadow:var(--shadow-sm); }
-  .archetype{ margin-top:1.8rem; background:var(--paper-2); border-radius:20px; padding:1.7rem 2rem; max-width:560px; box-shadow:var(--shadow-sm); opacity:0; transform:translateY(12px) rotate(-1deg); transition:opacity .4s ease, transform .4s ease; }
-  .archetype.show{ opacity:1; transform:translateY(0) rotate(-1deg); }
-  .archetype .tag{ font-family:'Kalam',cursive; color:var(--rose); font-size:1.05rem; }
-  .archetype h3{ font-size:1.5rem; margin:.3rem 0 .5rem; }
+  .pick-btn{ cursor:pointer; border:none; background:var(--paper); border-radius:20px; padding:1.5rem 1rem 1.1rem; box-shadow:var(--shadow-sm); transition:transform .22s ease, box-shadow .22s ease; text-align:center; }
+  .pick-btn .emo{ font-size:2rem; display:block; margin-bottom:.35rem; }
+  .pick-btn .lbl{ font-family:'Baloo 2',sans-serif; font-weight:700; font-size:.85rem; color:var(--plum-soft); }
+  .pick-btn:hover{ transform:translateY(-5px); box-shadow:var(--shadow); }
+  .pick-btn.active{ background:var(--pin-red); box-shadow:var(--shadow); }
+  .pick-btn.active .lbl{ color:#fff; }
+  .archetype{ margin-top:1.7rem; background:var(--paper-lav); border-radius:20px; padding:1.6rem 1.9rem; max-width:580px; box-shadow:var(--shadow-sm); opacity:0; transform:translateY(12px); transition:opacity .4s ease, transform .4s ease; }
+  .archetype.show{ opacity:1; transform:translateY(0); }
+  .archetype .tag{ font-family:'Kalam',cursive; color:var(--pin-red-deep); font-size:1.02rem; }
+  .archetype h3{ font-size:1.45rem; margin:.3rem 0 .55rem; }
+  .archetype .pins{ margin-top:.9rem; display:flex; gap:.5rem; flex-wrap:wrap; }
+  .pin-tag{ font-family:'Baloo 2',sans-serif; font-size:.72rem; font-weight:700; background:#fff; color:var(--pin-red-deep); padding:.32rem .75rem; border-radius:999px; box-shadow:var(--shadow-sm); }
 
-  /* ---------- gate boxes (unlock games) ---------- */
-  .gate-box{ background:var(--paper-2); border-radius:26px; padding:2.2rem 2rem; text-align:center; box-shadow:var(--shadow-sm); max-width:480px; margin:0 auto; }
-  .gate-box p.copy{ color:var(--plum-soft); max-width:34ch; margin:.4rem auto 0; }
-  .catch-zone{ position:relative; height:250px; border-radius:18px; background:linear-gradient(160deg,var(--blush),var(--lavender)); overflow:hidden; margin:1.5rem 0 1rem; border:2px dashed rgba(69,43,69,.18); }
+  /* ================= GATES ================= */
+  .gate-box{ background:var(--paper-lav); border-radius:28px; padding:2.2rem 2rem; text-align:center; box-shadow:var(--shadow-sm); max-width:500px; margin:0 auto; }
+  .gate-box p.copy{ color:var(--plum-soft); max-width:36ch; margin:.4rem auto 0; }
+  .catch-zone{ position:relative; height:250px; border-radius:20px; background:linear-gradient(160deg,var(--blush),var(--lavender)); overflow:hidden; margin:1.5rem 0 1rem; border:2px dashed rgba(58,30,44,.18); }
   .floating-heart{ position:absolute; bottom:-14px; font-size:1.8rem; cursor:pointer; user-select:none; animation:floatUp linear forwards; }
   @keyframes floatUp{ 0%{ transform:translateY(0) translateX(0) rotate(0deg); opacity:0; } 10%{ opacity:1; } 100%{ transform:translateY(-230px) translateX(var(--driftX,0px)) rotate(18deg); opacity:0; } }
   .gate-status{ font-family:'Kalam',cursive; color:var(--plum-soft); font-size:1.05rem; }
-  .gate-status.done{ color:var(--gold-deep); font-weight:700; }
+  .gate-status.done{ color:var(--pin-red-deep); font-weight:700; }
 
   .mm-grid{ display:grid; grid-template-columns:repeat(3,84px); gap:.9rem; justify-content:center; margin:1.5rem auto 1rem; }
   .mm-card{ perspective:900px; cursor:pointer; width:84px; height:84px; }
@@ -107,128 +152,140 @@
   .mm-card.flipped .mm-inner, .mm-card.matched .mm-inner{ transform:rotateY(180deg); }
   .mm-face{ position:absolute; inset:0; border-radius:14px; backface-visibility:hidden; display:flex; align-items:center; justify-content:center; font-size:1.8rem; }
   .mm-front{ background:var(--lavender); box-shadow:var(--shadow-sm); }
-  .mm-back{ background:var(--paper); transform:rotateY(180deg); box-shadow:var(--shadow-sm); }
-  .mm-card.matched .mm-back{ box-shadow:0 0 0 3px var(--gold-deep), var(--shadow-sm); }
+  .mm-back{ background:#fff; transform:rotateY(180deg); box-shadow:var(--shadow-sm); }
+  .mm-card.matched .mm-back{ box-shadow:0 0 0 3px var(--pin-red-deep), var(--shadow-sm); }
 
-  /* ---------- locked sections ---------- */
-  .locked-section .lock-overlay{ position:absolute; inset:0; z-index:4; display:flex; align-items:center; justify-content:center; text-align:center; padding:2rem; font-family:'Kalam',cursive; font-size:1.15rem; color:var(--plum-soft); background:rgba(255,251,246,.55); border-radius:20px; transition:opacity .6s ease; }
+  /* ================= LOCKED SECTIONS ================= */
+  .locked-section .lock-overlay{ position:absolute; inset:0; z-index:4; display:flex; align-items:center; justify-content:center; text-align:center; padding:2rem; font-family:'Kalam',cursive; font-size:1.1rem; color:var(--plum-soft); background:rgba(255,248,243,.55); border-radius:22px; transition:opacity .6s ease; }
   .locked-section .locked-content{ filter:blur(7px); opacity:.55; pointer-events:none; user-select:none; transition:filter .7s ease, opacity .7s ease; }
   .locked-section.unlocked .lock-overlay{ opacity:0; pointer-events:none; }
   .locked-section.unlocked .locked-content{ filter:none; opacity:1; pointer-events:auto; user-select:auto; }
 
-  /* ---------- truths masonry board ---------- */
-  .board{ columns:2 220px; column-gap:1.3rem; }
+  /* ================= MASONRY BOARD (truths) ================= */
+  .board{ columns:2 230px; column-gap:1.3rem; }
   @media (max-width:640px){ .board{ columns:1; } }
-  .board .flip-card{ break-inside:avoid; margin-bottom:1.3rem; }
-  .board .flip-card:nth-child(odd) .pin-card{ transform:rotate(-2deg); }
-  .board .flip-card:nth-child(even) .pin-card{ transform:rotate(1.6deg); }
+  .board .pin-wrap{ break-inside:avoid; margin-bottom:1.3rem; }
   .flip-card{ perspective:1200px; cursor:pointer; }
-  .flip-inner{ position:relative; width:100%; height:190px; transition:transform .6s cubic-bezier(.2,.8,.2,1); transform-style:preserve-3d; }
+  .flip-inner{ position:relative; width:100%; height:200px; transition:transform .6s cubic-bezier(.2,.8,.2,1); transform-style:preserve-3d; }
   .flip-card.flipped .flip-inner{ transform:rotateY(180deg); }
-  .flip-face{ position:absolute; inset:0; border-radius:18px; backface-visibility:hidden; display:flex; flex-direction:column; justify-content:center; padding:1.5rem 1.6rem; }
+  .flip-face{ position:absolute; inset:0; border-radius:var(--radius); backface-visibility:hidden; display:flex; flex-direction:column; justify-content:center; padding:1.5rem 1.6rem; }
   .flip-front{ background:var(--paper); box-shadow:var(--shadow-sm); }
-  .flip-front .num{ font-family:'Fraunces',serif; font-size:2.4rem; color:var(--rose); opacity:.7; }
-  .flip-front .hint{ font-family:'Kalam',cursive; margin-top:.4rem; font-size:.95rem; color:var(--plum-soft); }
-  .flip-back{ background:var(--blush); transform:rotateY(180deg); font-family:'Fraunces',serif; font-size:1.08rem; line-height:1.35; font-weight:600; box-shadow:var(--shadow-sm); }
+  .flip-front .num{ font-family:'Fraunces',serif; font-size:2.2rem; color:var(--pin-red); opacity:.65; }
+  .flip-front .hint{ font-family:'Kalam',cursive; margin-top:.4rem; font-size:.92rem; color:var(--plum-soft); }
+  .flip-back{ background:var(--blush); transform:rotateY(180deg); font-family:'Fraunces',serif; font-size:1.05rem; line-height:1.35; font-weight:600; box-shadow:var(--shadow-sm); }
+  .sponsored-pin{ background:var(--paper-tint); border-radius:var(--radius); padding:1.4rem 1.5rem; box-shadow:var(--shadow-sm); border:1.5px dashed rgba(226,53,107,.35); }
+  .sponsored-pin .sp-tag{ font-family:'Baloo 2',sans-serif; font-size:.68rem; font-weight:700; color:var(--pin-red-deep); background:#fff; display:inline-block; padding:.2rem .6rem; border-radius:999px; margin-bottom:.6rem; }
+  .sponsored-pin p{ font-family:'Fraunces',serif; font-size:.98rem; font-weight:600; margin:0 0 .9rem; }
+  .sponsored-pin button{ background:var(--plum); color:#fff; border:none; border-radius:999px; padding:.5rem 1.1rem; font-family:'Baloo 2',sans-serif; font-weight:700; font-size:.78rem; cursor:pointer; }
 
-  /* ---------- then vs now ---------- */
-  .rewind-grid{ display:flex; flex-direction:column; gap:1rem; }
-  .rewind-row{ display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:1.1rem; background:var(--paper); border-radius:18px; padding:1.2rem 1.4rem; box-shadow:var(--shadow-sm); }
-  @media (max-width:640px){ .rewind-row{ grid-template-columns:1fr; text-align:center; gap:.5rem; } .rewind-arrow{ transform:rotate(90deg); } }
-  .rewind-then, .rewind-now{ font-size:.98rem; line-height:1.4; }
-  .rewind-then{ color:var(--plum-soft); }
-  .rewind-now{ color:var(--plum); font-weight:600; }
-  .rewind-tag{ font-family:'Kalam',cursive; font-size:.72rem; color:var(--rose); display:block; margin-bottom:.2rem; }
-  .rewind-arrow{ font-size:1.3rem; color:var(--gold-deep); }
+  /* ================= THEN VS NOW ================= */
+  .rewind-strip{ display:flex; gap:1.2rem; overflow-x:auto; padding-bottom:.6rem; scroll-snap-type:x mandatory; }
+  .rewind-strip::-webkit-scrollbar{ height:6px; }
+  .rewind-strip::-webkit-scrollbar-thumb{ background:var(--blush); border-radius:99px; }
+  .rewind-card{ scroll-snap-align:start; flex:0 0 260px; background:var(--paper); border-radius:var(--radius); padding:1.4rem 1.3rem; box-shadow:var(--shadow-sm); }
+  .rewind-tag{ font-family:'Kalam',cursive; font-size:.72rem; color:var(--pin-red-deep); display:block; margin-bottom:.3rem; }
+  .rewind-then{ color:var(--plum-soft); font-size:.92rem; }
+  .rewind-arrow{ text-align:center; margin:.6rem 0; color:var(--gold); font-size:1.1rem; }
+  .rewind-now{ font-size:.92rem; font-weight:600; }
 
-  /* ---------- group chat ---------- */
-  .chat-frame{ max-width:460px; margin:0 auto; background:var(--paper); border-radius:26px; padding:1.6rem 1.2rem; box-shadow:var(--shadow); }
-  .chat-title{ text-align:center; font-family:'Kalam',cursive; font-size:.95rem; color:var(--plum-soft); padding-bottom:.9rem; border-bottom:1px dashed rgba(69,43,69,.15); margin-bottom:1rem; }
+  /* ================= GROUP CHAT ================= */
+  .chat-frame{ max-width:460px; margin:0 auto; background:var(--paper); border-radius:28px; padding:1.6rem 1.2rem; box-shadow:var(--shadow); position:relative; }
+  .chat-title{ text-align:center; font-family:'Kalam',cursive; font-size:.92rem; color:var(--plum-soft); padding-bottom:.9rem; border-bottom:1px dashed rgba(58,30,44,.15); margin-bottom:1rem; }
   .chat-row{ display:flex; margin:.55rem 0; opacity:0; transform:translateY(10px); transition:opacity .5s ease, transform .5s ease; }
   .chat-row.in{ opacity:1; transform:translateY(0); }
   .chat-row.me{ justify-content:flex-end; }
-  .chat-bubble{ max-width:75%; padding:.65rem 1rem; border-radius:16px; font-size:.92rem; line-height:1.35; box-shadow:var(--shadow-sm); }
+  .chat-bubble{ max-width:75%; padding:.65rem 1rem; border-radius:16px; font-size:.9rem; line-height:1.35; box-shadow:var(--shadow-sm); }
   .chat-row.them .chat-bubble{ background:var(--lavender); border-bottom-left-radius:4px; }
-  .chat-row.me .chat-bubble{ background:var(--rose); color:#fff; border-bottom-right-radius:4px; }
-  .chat-sender{ display:block; font-family:'Kalam',cursive; font-size:.72rem; opacity:.75; margin-bottom:.15rem; }
+  .chat-row.me .chat-bubble{ background:var(--pin-red); color:#fff; border-bottom-right-radius:4px; }
+  .chat-sender{ display:block; font-family:'Kalam',cursive; font-size:.7rem; opacity:.8; margin-bottom:.15rem; }
+  .chat-cap{ text-align:center; margin-top:.9rem; font-family:'Kalam',cursive; color:var(--plum-soft); font-size:.8rem; }
 
-  /* ---------- letter / envelope ---------- */
+  /* ================= LETTER ================= */
   .letter-wrap{ text-align:center; }
   .envelope{ width:280px; margin:2rem auto 0; position:relative; height:190px; }
-  .env-body{ position:absolute; inset:0; background:linear-gradient(160deg,var(--gold),var(--gold-deep)); border-radius:10px; box-shadow:var(--shadow); }
-  .env-shade{ position:absolute; left:0; right:0; bottom:0; height:60%; background:rgba(69,43,69,.14); border-radius:0 0 10px 10px; clip-path:polygon(0 0,50% 45%,100% 0,100% 100%,0 100%); }
-  .env-flap{ position:absolute; top:0; left:0; width:100%; height:56%; background:linear-gradient(160deg,#E7BB63,var(--gold)); clip-path:polygon(0 0,100% 0,50% 100%); transform-origin:top center; transition:transform .8s cubic-bezier(.3,.8,.3,1); z-index:3; border-radius:10px 10px 0 0; }
+  .env-body{ position:absolute; inset:0; background:linear-gradient(160deg,var(--gold),#C9822D); border-radius:12px; box-shadow:var(--shadow); }
+  .env-shade{ position:absolute; left:0; right:0; bottom:0; height:60%; background:rgba(58,30,44,.14); border-radius:0 0 12px 12px; clip-path:polygon(0 0,50% 45%,100% 0,100% 100%,0 100%); }
+  .env-flap{ position:absolute; top:0; left:0; width:100%; height:56%; background:linear-gradient(160deg,#F0C475,var(--gold)); clip-path:polygon(0 0,100% 0,50% 100%); transform-origin:top center; transition:transform .8s cubic-bezier(.3,.8,.3,1); z-index:3; border-radius:12px 12px 0 0; }
   .envelope.open .env-flap{ transform:rotateX(160deg); }
-  .seal{ position:absolute; top:38%; left:50%; transform:translate(-50%,-50%); width:64px; height:64px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#E9A6B4,var(--rose)); display:flex; align-items:center; justify-content:center; font-size:1.5rem; color:#fff; border:none; cursor:pointer; box-shadow:0 6px 14px rgba(69,43,69,.35); z-index:4; transition:transform .25s ease, opacity .4s ease; animation:sealPulse 2.4s ease-in-out infinite; }
-  @keyframes sealPulse{ 0%,100%{ box-shadow:0 6px 14px rgba(69,43,69,.35);} 50%{ box-shadow:0 6px 22px rgba(242,135,155,.55);} }
+  .seal{ position:absolute; top:38%; left:50%; transform:translate(-50%,-50%); width:64px; height:64px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#F0879E,var(--pin-red)); display:flex; align-items:center; justify-content:center; font-size:1.5rem; color:#fff; border:none; cursor:pointer; box-shadow:0 6px 14px rgba(58,30,44,.35); z-index:4; transition:transform .25s ease, opacity .4s ease; animation:sealPulse 2.4s ease-in-out infinite; }
+  @keyframes sealPulse{ 0%,100%{ box-shadow:0 6px 14px rgba(58,30,44,.35);} 50%{ box-shadow:0 6px 22px rgba(226,53,107,.55);} }
   .seal:hover{ transform:translate(-50%,-50%) scale(1.08); }
   .envelope.open .seal{ opacity:0; pointer-events:none; animation:none; }
-  .letter-peek{ position:absolute; left:8%; width:84%; top:20%; height:60%; background:var(--cream); border-radius:6px; box-shadow:0 6px 16px rgba(69,43,69,.15); transform:translateY(0); transition:transform .8s cubic-bezier(.2,.8,.2,1); z-index:2; }
+  .letter-peek{ position:absolute; left:8%; width:84%; top:20%; height:60%; background:var(--cream); border-radius:8px; box-shadow:0 6px 16px rgba(58,30,44,.15); transition:transform .8s cubic-bezier(.2,.8,.2,1); z-index:2; }
   .envelope.open .letter-peek{ transform:translateY(-46px); }
-  .letter-full{ max-width:560px; margin:2.4rem auto 0; background:repeating-linear-gradient(var(--cream) 0 34px, rgba(69,43,69,.08) 35px 36px); background-color:var(--cream); border-radius:14px; padding:2.4rem 2.2rem 2.2rem; text-align:left; box-shadow:var(--shadow); position:relative; opacity:0; transform:translateY(18px); max-height:0; overflow:hidden; transition:opacity .7s ease, transform .7s ease; }
+  .letter-full{ max-width:560px; margin:2.4rem auto 0; background:repeating-linear-gradient(var(--cream) 0 34px, rgba(58,30,44,.08) 35px 36px); background-color:var(--cream); border-radius:16px; padding:0 2.2rem; text-align:left; box-shadow:var(--shadow); position:relative; opacity:0; transform:translateY(18px); max-height:0; overflow:hidden; transition:opacity .7s ease, transform .7s ease, max-height .7s ease, padding .7s ease; }
   .letter-full.show{ opacity:1; transform:translateY(0); max-height:900px; padding:2.4rem 2.2rem 2.2rem; }
-  .letter-full .to{ font-family:'Kalam',cursive; font-size:1.2rem; color:var(--rose); }
-  .letter-full p{ font-family:'Kalam',cursive; font-size:1.15rem; line-height:1.9; color:var(--plum); margin:.9rem 0; }
-  .letter-full .from{ font-family:'Kalam',cursive; font-size:1.25rem; color:var(--gold-deep); text-align:right; margin-top:1.2rem; }
+  .letter-full .to{ font-family:'Kalam',cursive; font-size:1.15rem; color:var(--pin-red-deep); }
+  .letter-full p{ font-family:'Kalam',cursive; font-size:1.12rem; line-height:1.85; color:var(--plum); margin:.9rem 0; }
+  .letter-full .from{ font-family:'Kalam',cursive; font-size:1.2rem; color:var(--gold); text-align:right; margin-top:1.1rem; }
   .letter-full .heart-doodle{ position:absolute; bottom:12px; left:16px; font-size:1.3rem; opacity:.6; }
-  .letter-full .ps{ font-family:'Kalam',cursive; font-size:.95rem; color:var(--plum-soft); border-top:1px dashed rgba(69,43,69,.2); padding-top:.8rem; margin-top:1.4rem; }
+  .letter-full .ps{ font-family:'Kalam',cursive; font-size:.9rem; color:var(--plum-soft); border-top:1px dashed rgba(58,30,44,.2); padding-top:.8rem; margin-top:1.3rem; }
+  .pin-letter-btn{ margin-top:1.2rem; background:var(--pin-red); color:#fff; border:none; border-radius:999px; padding:.6rem 1.4rem; font-family:'Baloo 2',sans-serif; font-weight:700; font-size:.85rem; cursor:pointer; box-shadow:var(--shadow-sm); }
 
-  /* ---------- games & gifts ---------- */
+  /* ================= GAMES / GIFTS ================= */
   .games-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1.8rem; align-items:start; }
   @media (max-width:800px){ .games-grid{ grid-template-columns:1fr; } }
-  .game-card{ background:var(--paper-2); border-radius:22px; padding:2rem 1.8rem; box-shadow:var(--shadow-sm); text-align:center; }
-  .game-card h3{ font-size:1.3rem; margin-bottom:.4rem; }
-  .game-card .sub{ color:var(--plum-soft); font-size:.9rem; margin-bottom:1.4rem; }
+  .game-card{ background:var(--paper-lav); border-radius:26px; padding:2rem 1.8rem; box-shadow:var(--shadow-sm); text-align:center; }
+  .game-card h3{ font-size:1.25rem; margin-bottom:.3rem; }
+  .game-card .sub{ color:var(--plum-soft); font-size:.88rem; margin-bottom:1.3rem; }
 
   .wheel-holder{ position:relative; width:220px; margin:0 auto 1.4rem; }
   .wheel-pointer{ position:absolute; top:-6px; left:50%; font-size:1.5rem; z-index:3; animation:pointerWiggle 2.4s ease-in-out infinite; transform-origin:top center; }
   @keyframes pointerWiggle{ 0%,100%{ transform:translateX(-50%) rotate(-8deg);} 50%{ transform:translateX(-50%) rotate(8deg);} }
   #wheelSvg{ display:block; width:220px; height:220px; transition:transform 3.4s cubic-bezier(.15,.85,.2,1); }
-  .spin-btn, .tie-btn{ background:var(--rose); color:#fff; border:none; padding:.85rem 2rem; font-size:1.05rem; font-weight:600; border-radius:999px; cursor:pointer; box-shadow:var(--shadow-sm); transition:transform .2s ease; }
+  .spin-btn, .tie-btn{ background:var(--pin-red); color:#fff; border:none; padding:.85rem 2rem; font-size:1rem; font-family:'Baloo 2',sans-serif; font-weight:700; border-radius:999px; cursor:pointer; box-shadow:var(--shadow-sm); transition:transform .2s ease; }
   .spin-btn:hover, .tie-btn:hover{ transform:scale(1.05); }
   .spin-btn:disabled{ opacity:.55; cursor:default; transform:none; }
-  .wheel-result{ margin-top:1.1rem; font-family:'Fraunces',serif; font-style:italic; font-size:1rem; min-height:2.4rem; max-width:32ch; margin-left:auto; margin-right:auto; opacity:0; transform:translateY(6px); transition:opacity .4s ease, transform .4s ease; }
+  .wheel-result{ margin-top:1.1rem; font-family:'Fraunces',serif; font-style:italic; font-size:.98rem; min-height:2.4rem; max-width:32ch; margin-left:auto; margin-right:auto; opacity:0; transform:translateY(6px); transition:opacity .4s ease, transform .4s ease; }
   .wheel-result.show{ opacity:1; transform:translateY(0); }
 
-  .scratch-box{ position:relative; width:100%; max-width:300px; height:170px; margin:0 auto; border-radius:16px; overflow:hidden; box-shadow:var(--shadow-sm); }
-  .scratch-msg{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,var(--blush),var(--lavender)); padding:1.2rem; text-align:center; font-family:'Fraunces',serif; font-size:1rem; font-weight:600; }
+  .scratch-box{ position:relative; width:100%; max-width:300px; height:170px; margin:0 auto; border-radius:18px; overflow:hidden; box-shadow:var(--shadow-sm); }
+  .scratch-msg{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,var(--blush),var(--lavender)); padding:1.2rem; text-align:center; font-family:'Fraunces',serif; font-size:.98rem; font-weight:600; }
   #scratchCanvas{ position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:grab; transition:opacity .6s ease; }
-  .scratch-hint{ margin-top:1rem; font-size:.85rem; color:var(--plum-soft); font-family:'Kalam',cursive; }
+  .scratch-hint{ margin-top:1rem; font-size:.82rem; color:var(--plum-soft); font-family:'Kalam',cursive; }
 
-  /* ---------- gift coupons ---------- */
-  .vault-list{ margin-top:2.4rem; text-align:left; display:none; }
-  .coupon{ position:relative; background:var(--paper); border-radius:14px; padding:1rem 1.3rem 1rem 1.6rem; box-shadow:var(--shadow-sm); font-family:'Fraunces',serif; font-size:.98rem; font-weight:600; border-left:3px dashed var(--gold-deep); margin-top:1rem; opacity:0; transform:scale(.92) translateY(8px); animation:couponIn .5s ease forwards; }
+  .vault-list{ margin-top:2.2rem; text-align:left; display:none; }
+  .vault-strip{ display:flex; gap:1rem; overflow-x:auto; padding:.3rem .1rem 1rem; }
+  .coupon{ position:relative; flex:0 0 220px; background:var(--paper); border-radius:16px; padding:1rem 1.1rem; box-shadow:var(--shadow-sm); font-family:'Fraunces',serif; font-size:.9rem; font-weight:600; border-top:3px dashed var(--gold); opacity:0; transform:scale(.92) translateY(8px); animation:couponIn .5s ease forwards; }
   @keyframes couponIn{ to{ opacity:1; transform:scale(1) translateY(0); } }
-  .coupon::before, .coupon::after{ content:''; position:absolute; left:-8px; width:16px; height:16px; border-radius:50%; background:var(--paper-2); }
-  .coupon::before{ top:-8px; } .coupon::after{ bottom:-8px; }
-  .coupon .stamp{ position:absolute; top:8px; right:10px; font-family:'Kalam',cursive; font-size:.65rem; border:1.5px solid var(--rose); color:var(--rose); padding:.1rem .45rem; border-radius:6px; transform:rotate(-8deg); opacity:.85; }
+  .coupon .stamp{ position:absolute; top:8px; right:10px; font-family:'Baloo 2',sans-serif; font-size:.6rem; font-weight:700; border:1.5px solid var(--pin-red); color:var(--pin-red); padding:.1rem .4rem; border-radius:6px; transform:rotate(-6deg); }
 
-  /* ---------- promises ---------- */
-  .promise-list{ list-style:none; padding:0; margin:0; counter-reset:promise; }
-  .promise-list li{ counter-increment:promise; display:flex; gap:1.3rem; align-items:flex-start; padding:1.3rem 0; border-bottom:1px dashed rgba(69,43,69,.18); font-size:1.1rem; }
-  .promise-list li::before{ content:counter(promise); font-family:'Fraunces',serif; font-weight:700; font-size:1.5rem; color:var(--gold-deep); min-width:2.1rem; }
+  /* ================= PROMISES ================= */
+  .promise-strip{ display:flex; gap:1.1rem; overflow-x:auto; padding-bottom:.8rem; scroll-snap-type:x mandatory; }
+  .promise-card{ scroll-snap-align:start; flex:0 0 240px; background:var(--paper); border-radius:20px; padding:1.5rem 1.4rem; box-shadow:var(--shadow-sm); position:relative; }
+  .promise-card .pnum{ font-family:'Fraunces',serif; font-weight:700; font-size:1.7rem; color:var(--gold); }
+  .promise-card p{ font-size:.95rem; margin-top:.5rem; line-height:1.4; }
 
-  /* ---------- stats ---------- */
+  /* ================= STATS (board insights) ================= */
+  .insights-head{ display:flex; align-items:center; gap:.6rem; margin-bottom:1.6rem; }
+  .insights-chip{ background:var(--paper); border-radius:999px; padding:.35rem .9rem; font-family:'Baloo 2',sans-serif; font-size:.75rem; font-weight:700; color:var(--pin-red-deep); box-shadow:var(--shadow-sm); }
   .stats-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1.1rem; }
   @media (max-width:780px){ .stats-grid{ grid-template-columns:repeat(2,1fr); } }
-  .stat-card{ background:var(--paper); border-radius:18px; padding:1.7rem 1rem; text-align:center; box-shadow:var(--shadow-sm); }
-  .stat-num{ font-family:'Fraunces',serif; font-size:2.1rem; color:var(--rose); min-height:2.5rem; }
-  .stat-label{ font-size:.82rem; color:var(--plum-soft); margin-top:.35rem; }
+  .stat-card{ background:var(--paper); border-radius:20px; padding:1.7rem 1rem; text-align:center; box-shadow:var(--shadow-sm); position:relative; overflow:hidden; }
+  .stat-card::before{ content:''; position:absolute; inset:0; background:linear-gradient(180deg,transparent 60%,var(--paper-tint)); opacity:.6; }
+  .stat-num{ font-family:'Fraunces',serif; font-size:2rem; color:var(--pin-red); min-height:2.5rem; position:relative; }
+  .stat-label{ font-size:.8rem; color:var(--plum-soft); margin-top:.35rem; position:relative; }
 
-  /* ---------- tie moment ---------- */
-  .tie-moment{ text-align:center; padding-top:4.5rem; padding-bottom:5.5rem; }
-  .reveal-msg{ margin-top:2.2rem; font-family:'Fraunces',serif; font-style:italic; font-size:clamp(1.15rem,2.2vw,1.5rem); max-width:44ch; margin-left:auto; margin-right:auto; opacity:0; transform:translateY(10px); transition:opacity .6s ease, transform .6s ease; }
+  /* ================= TIE MOMENT ================= */
+  .tie-moment{ text-align:center; padding-top:4rem; padding-bottom:5rem; }
+  .reveal-msg{ margin-top:2.1rem; font-family:'Fraunces',serif; font-style:italic; font-size:clamp(1.1rem,2.2vw,1.45rem); max-width:44ch; margin-left:auto; margin-right:auto; opacity:0; transform:translateY(10px); transition:opacity .6s ease, transform .6s ease; }
   .reveal-msg.show{ opacity:1; transform:translateY(0); }
-  .thread-fact{ margin-top:1.4rem; font-size:.85rem; color:var(--plum-soft); font-family:'Kalam',cursive; max-width:36ch; margin-left:auto; margin-right:auto; }
+  .thread-fact{ margin-top:1.3rem; font-size:.83rem; color:var(--plum-soft); font-family:'Kalam',cursive; max-width:36ch; margin-left:auto; margin-right:auto; }
 
-  /* ---------- closing ---------- */
-  .closing{ text-align:center; }
-  .closing p.big{ font-family:'Fraunces',serif; font-size:clamp(1.4rem,3.2vw,2.1rem); line-height:1.45; max-width:26ch; margin:0 auto; }
-  .closing .sign{ margin-top:1.8rem; font-family:'Kalam',cursive; font-size:1.25rem; color:var(--gold-deep); }
+  /* ================= CLOSING (quote pin) ================= */
+  .closing-pin{ background:linear-gradient(150deg,var(--pin-red),#8E2C58); border-radius:32px; padding:3.6rem 2.4rem; text-align:center; box-shadow:var(--shadow); position:relative; overflow:hidden; }
+  .closing-pin::before{ content:'📌'; position:absolute; top:18px; left:22px; font-size:1.3rem; opacity:.7; }
+  .closing-pin p.big{ font-family:'Fraunces',serif; font-size:clamp(1.35rem,3vw,2rem); line-height:1.45; max-width:26ch; margin:0 auto; color:#fff; }
+  .closing-pin .sign{ margin-top:1.6rem; font-family:'Kalam',cursive; font-size:1.15rem; color:var(--butter); }
 
-  footer{ text-align:center; padding:2.4rem 6vw 3.4rem; font-size:.85rem; color:var(--plum-soft); position:relative; z-index:2; }
-  footer .footer-secret{ display:block; margin-top:.4rem; font-family:'Kalam',cursive; font-size:.78rem; opacity:.7; }
-  canvas#confettiCanvas{ position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:50; }
+  /* ================= RELATED SEARCHES ================= */
+  .related-wrap{ text-align:center; }
+  .related-pills{ display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; margin-top:1.4rem; }
+  .related-pills span{ background:var(--paper); border-radius:999px; padding:.5rem 1.1rem; font-size:.85rem; font-family:'Baloo 2',sans-serif; font-weight:600; color:var(--plum-soft); box-shadow:var(--shadow-sm); }
+
+  footer{ text-align:center; padding:2.3rem 6vw 3.2rem; font-size:.83rem; color:var(--plum-soft); position:relative; z-index:2; }
+  footer .footer-secret{ display:block; margin-top:.4rem; font-family:'Kalam',cursive; font-size:.76rem; opacity:.7; }
+  canvas#confettiCanvas{ position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:70; }
 
   @media (prefers-reduced-motion: reduce){
     *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
@@ -242,60 +299,77 @@
 <div class="blob b1"></div>
 <div class="blob b2"></div>
 <div class="blob b3"></div>
-<div class="sticker" style="top:14%; left:6%;">✨</div>
-<div class="sticker" style="top:62%; left:3%; animation-delay:-2s;">🩷</div>
-<div class="sticker" style="top:30%; right:9%; animation-delay:-4s;">⭐</div>
-
 <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+<div id="toastStack" aria-live="polite"></div>
 
-<div class="thread-rail" aria-hidden="true">
-  <svg viewBox="0 0 60 1000" preserveAspectRatio="none">
-    <path id="threadPath" d="M30,0 C10,120 50,240 30,360 C10,480 50,600 30,720 C10,840 50,920 30,1000" />
-    <path id="threadFill" d="M30,0 C10,120 50,240 30,360 C10,480 50,600 30,720 C10,840 50,920 30,1000" />
-  </svg>
-  <div class="thread-tassel" id="tassel" style="top:0;">🪢</div>
+<nav class="pin-nav">
+  <div class="pin-nav-inner">
+    <div class="pin-logo"><span class="mark">📌</span>rakhi.pinspired</div>
+    <div class="pin-search">
+      <input id="searchInput" type="text" readonly placeholder="Search “annoying older brother starter pack”">
+    </div>
+    <div class="nav-right">
+      <div class="avatar-stack" aria-hidden="true"><span>🎖️</span><span>🕊️</span><span>🎬</span><span>🃏</span></div>
+      <div class="bell-wrap">
+        <button class="bell-btn" id="bellBtn" aria-label="Notifications"><span class="bell-dot"></span>🔔</button>
+        <div class="bell-panel chrome" id="bellPanel">
+          <div class="bell-item"><span class="dotmini"></span>Your board “rakhi 2026” got 12 new saves</div>
+          <div class="bell-item"><span class="dotmini"></span>Someone followed “unconditional chaos”</div>
+          <div class="bell-item"><span class="dotmini"></span>New idea pin: “5 signs your brother needs a hobby”</div>
+          <div class="bell-item"><span class="dotmini"></span>3 sisters are typing in the family chat…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="board-bar">
+  <h2>🧷 Rakhi 2026</h2>
+  <span class="board-meta">a board for my 4 favorite headaches · <span id="pinCountText">48 pins</span> · private, mostly</span>
+  <span id="progressPins" class="chrome" style="margin-left:.4rem;">📌📌📌</span>
+  <button class="follow-fake chrome" id="followFakeBtn">Following (biologically)</button>
 </div>
-
-<div class="board-bar"><div class="board-pill">🩷 sisterhood board · private · <span id="progressDots">🔒🔒🔒</span></div></div>
 
 <main>
 
   <section class="hero">
     <div class="hero-top">
       <div>
-        <div class="polaroid" id="polaroid">
-          <div class="tape"></div>
+        <div class="pin-media" id="polaroid">
           <div class="frame">🎀</div>
-          <div class="cap">us, probably arguing</div>
+          <div class="overlay"></div>
+          <button class="savebtn">Save</button>
+          <div class="caption">us, probably arguing</div>
         </div>
-        <div class="polaroid-secret" id="polaroidSecret">tap me a few more times, I dare you</div>
+        <div class="pin-secret" id="polaroidSecret">tap me a few more times, I dare you</div>
       </div>
       <div>
         <span class="eyebrow">a board you didn't ask for, but here we are</span>
-        <h1>Happy Raksha<span class="hi">Bandhan,<br>trouble makers.</span></h1>
-        <p class="sub">To the four of you — my built-in critics, hype squad, and the reason my wallet is permanently lighter. Play your way down. There's a letter, a couple of games, and real gifts waiting at the end. No skipping ahead, I already know you're tempted.</p>
+        <h1>Happy Raksha Bandhan<span class="hi">Tedhi hai...<br>magar meri hai...</span></h1>
+        <p class="sub">To the four of you — my built-in critics, hype squad, and the reason my wallet is permanently lighter. Play your way down this board. There's a letter, a couple of games, and real gifts pinned at the end. No skipping ahead, I already know you're tempted.</p>
         <div class="scrolldown"><span class="arrow">↓</span> keep scrolling, it's worth it</div>
       </div>
     </div>
   </section>
 
   <section class="picker">
-    <div class="reveal-up"><span class="kicker">step one</span><h2 class="sec-title">Pick a number. Any number.</h2></div>
-    <div class="picker-grid" role="group" aria-label="Pick your number">
-      <button class="pick-btn" data-n="1">1</button>
-      <button class="pick-btn" data-n="2">2</button>
-      <button class="pick-btn" data-n="3">3</button>
-      <button class="pick-btn" data-n="4">4</button>
+    <div class="reveal-up"><span class="kicker">step one</span><h2 class="sec-title">Pick your board cover</h2></div>
+    <div class="picker-grid" role="group" aria-label="Pick your archetype">
+      <button class="pick-btn" data-n="1"><span class="emo">🎖️</span><span class="lbl">The General</span></button>
+      <button class="pick-btn" data-n="2"><span class="emo">🕊️</span><span class="lbl">The Diplomat</span></button>
+      <button class="pick-btn" data-n="3"><span class="emo">🎬</span><span class="lbl">Main Character</span></button>
+      <button class="pick-btn" data-n="4"><span class="emo">🃏</span><span class="lbl">The Wildcard</span></button>
     </div>
     <div class="archetype" id="archetype">
       <span class="tag" id="arch-tag"></span>
       <h3 id="arch-title"></h3>
       <p id="arch-desc"></p>
+      <div class="pins" id="arch-pins"></div>
     </div>
   </section>
 
   <section class="gate-a">
-    <div class="reveal-up"><span class="kicker">step two · mini game</span><h2 class="sec-title" style="margin:0 auto 0;">Catch 5 hearts to unlock the board</h2></div>
+    <div class="reveal-up"><span class="kicker">step two · mini game</span><h2 class="sec-title" style="margin:0 auto 0;">Catch 5 hearts to unlock this board</h2></div>
     <div class="gate-box">
       <p class="copy">They float, you tap. Emotionally manipulative? Maybe. Effective? Also yes.</p>
       <div class="catch-zone" id="catchZone"></div>
@@ -304,53 +378,41 @@
   </section>
 
   <section class="truths locked-section" id="truthsSection">
-    <div class="lock-overlay">🔒 catch 5 hearts above to unlock the truths board</div>
+    <div class="lock-overlay">🔒 catch 5 hearts above to unlock this board</div>
     <div class="locked-content">
       <div class="reveal-up"><span class="kicker">pinned by law</span><h2 class="sec-title">A few undisputed truths</h2></div>
-      <div class="board">
-        <div class="flip-card"><div class="flip-inner">
-          <div class="flip-face flip-front pin-card"><div class="tape"></div><span class="num">01</span><span class="hint">tap to reveal</span></div>
+      <div class="board" id="truthsBoard">
+        <div class="pin-wrap"><div class="flip-card"><div class="flip-inner">
+          <div class="flip-face flip-front pin-card"><span class="num">01</span><span class="hint">tap to reveal</span></div>
           <div class="flip-face flip-back">You raid my cupboard, my charger, and my snacks like it's a group project you never signed up for — and somehow I never even get a cut of the credit.</div>
-        </div></div>
-        <div class="flip-card"><div class="flip-inner">
-          <div class="flip-face flip-front pin-card"><div class="tape"></div><span class="num">02</span><span class="hint">tap to reveal</span></div>
+        </div></div></div>
+        <div class="pin-wrap"><div class="flip-card"><div class="flip-inner">
+          <div class="flip-face flip-front pin-card"><span class="num">02</span><span class="hint">tap to reveal</span></div>
           <div class="flip-face flip-back">Every fight lasts exactly four minutes. Every hug after fixes all four years before it. Math doesn't check out, love does.</div>
+        </div></div></div>
+        <div class="pin-wrap"><div class="sponsored-pin"><span class="sp-tag">Sponsored</span>
+          <p>BrotherCo® — buy the good gift this year. we're watching. 👀</p>
+          <button id="adBtn">Visit</button>
         </div></div>
-        <div class="flip-card"><div class="flip-inner">
-          <div class="flip-face flip-front pin-card"><div class="tape"></div><span class="num">03</span><span class="hint">tap to reveal</span></div>
+        <div class="pin-wrap"><div class="flip-card"><div class="flip-inner">
+          <div class="flip-face flip-front pin-card"><span class="num">03</span><span class="hint">tap to reveal</span></div>
           <div class="flip-face flip-back">You roast me better than anyone alive — mostly because you had front-row seats to build the material, since childhood, unpaid.</div>
-        </div></div>
-        <div class="flip-card"><div class="flip-inner">
-          <div class="flip-face flip-front pin-card"><div class="tape"></div><span class="num">04</span><span class="hint">tap to reveal</span></div>
+        </div></div></div>
+        <div class="pin-wrap"><div class="flip-card"><div class="flip-inner">
+          <div class="flip-face flip-front pin-card"><span class="num">04</span><span class="hint">tap to reveal</span></div>
           <div class="flip-face flip-back">I complain about you to everyone. I will fight literally anyone else who tries — no notice needed, no questions asked.</div>
-        </div></div>
+        </div></div></div>
       </div>
     </div>
   </section>
 
   <section class="rewind">
     <div class="reveal-up"><span class="kicker">memory lane, unedited</span><h2 class="sec-title">Then vs. now</h2></div>
-    <div class="rewind-grid">
-      <div class="rewind-row reveal-up">
-        <div class="rewind-then"><span class="rewind-tag">then</span>Fighting over the TV remote like it was a UN resolution.</div>
-        <div class="rewind-arrow">→</div>
-        <div class="rewind-now"><span class="rewind-tag">now</span>Fighting over who has to call Mom back first.</div>
-      </div>
-      <div class="rewind-row reveal-up">
-        <div class="rewind-then"><span class="rewind-tag">then</span>You copying my homework five minutes before class.</div>
-        <div class="rewind-arrow">→</div>
-        <div class="rewind-now"><span class="rewind-tag">now</span>You copying my terrible life decisions, with slightly more confidence.</div>
-      </div>
-      <div class="rewind-row reveal-up">
-        <div class="rewind-then"><span class="rewind-tag">then</span>Me "accidentally" eating your share of the food.</div>
-        <div class="rewind-arrow">→</div>
-        <div class="rewind-now"><span class="rewind-tag">now</span>Still eating your share. Zero apologies issued or planned.</div>
-      </div>
-      <div class="rewind-row reveal-up">
-        <div class="rewind-then"><span class="rewind-tag">then</span>Snitching on each other to Mom within the hour.</div>
-        <div class="rewind-arrow">→</div>
-        <div class="rewind-now"><span class="rewind-tag">now</span>Covering for each other before she even finishes the question.</div>
-      </div>
+    <div class="rewind-strip">
+      <div class="rewind-card"><span class="rewind-tag">then</span><div class="rewind-then">Fighting over the TV remote like it was a UN resolution.</div><div class="rewind-arrow">↓</div><span class="rewind-tag">now</span><div class="rewind-now">Fighting over who has to call Mom back first.</div></div>
+      <div class="rewind-card"><span class="rewind-tag">then</span><div class="rewind-then">You copying my homework five minutes before class.</div><div class="rewind-arrow">↓</div><span class="rewind-tag">now</span><div class="rewind-now">You copying my terrible life decisions, with slightly more confidence.</div></div>
+      <div class="rewind-card"><span class="rewind-tag">then</span><div class="rewind-then">Me "accidentally" eating your share of the food.</div><div class="rewind-arrow">↓</div><span class="rewind-tag">now</span><div class="rewind-now">Still eating your share. Zero apologies issued or planned.</div></div>
+      <div class="rewind-card"><span class="rewind-tag">then</span><div class="rewind-then">Snitching on each other to Mom within the hour.</div><div class="rewind-arrow">↓</div><span class="rewind-tag">now</span><div class="rewind-now">Covering for each other before she even finishes the question.</div></div>
     </div>
   </section>
 
@@ -359,6 +421,7 @@
     <div class="chat-frame">
       <div class="chat-title">🩷 fam chat (247 unread) 🩷</div>
       <div id="chatFeed"></div>
+      <div class="chat-cap">📌 saved from: family chat, do not leak</div>
     </div>
   </section>
 
@@ -393,7 +456,8 @@
         <p>So here's to another year of you three ganging up on me and me pretending I mind. Happy Raksha Bandhan. Tie it tight — I'm not going anywhere. Go claim your gifts below, you've earned them.</p>
         <span class="from">— your one and only, most tolerant brother</span>
         <span class="heart-doodle">🩷</span>
-        <div class="ps">P.S. — yes, this whole page was overkill. No, I don't regret it.</div>
+        <div class="ps">P.S. — yes, this whole page was overkill. No, I don't regret it.<br>P.P.S. — no, this letter is not "sponsored." it's just love, weirdly formatted.</div>
+        <button class="pin-letter-btn" id="pinLetterBtn">📌 Pin this letter</button>
       </div>
     </div>
   </section>
@@ -401,7 +465,7 @@
   <section class="games locked-section" id="giftsSection">
     <div class="lock-overlay">🔒 open your letter above to unlock your gifts</div>
     <div class="locked-content">
-      <div class="reveal-up"><span class="kicker">final step</span><h2 class="sec-title">Spin, scratch, and collect your gifts</h2></div>
+      <div class="reveal-up"><span class="kicker">final step</span><h2 class="sec-title">Spin, scratch, and collect your pins</h2></div>
       <div class="games-grid">
 
         <div class="game-card">
@@ -428,25 +492,28 @@
       </div>
 
       <div class="vault-list" id="vaultList">
-        <div class="kicker">your gifts so far</div>
-        <div id="vaultItems"></div>
+        <div class="kicker">your saved pins</div>
+        <div class="vault-strip" id="vaultItems"></div>
       </div>
     </div>
   </section>
 
   <section class="promises">
     <div class="reveal-up"><span class="kicker">the fine print</span><h2 class="sec-title">My rakhi promises, in order</h2></div>
-    <ul class="promise-list">
-      <li>I'll pick up your calls — even the 11pm ones that are about nothing at all, especially those.</li>
-      <li>I will never, under any circumstance, admit you were right in front of others. In private, maybe. Rarely.</li>
-      <li>First one in your corner during a fight, last one to leave it.</li>
-      <li>There's always room on the couch, and always a seat in every plan, no RSVP required.</li>
-      <li>Forever your free tech support, backup ATM, and favorite villain in your retellings of family stories.</li>
-    </ul>
+    <div class="promise-strip">
+      <div class="promise-card"><span class="pnum">1</span><p>I'll pick up your calls — even the 11pm ones that are about nothing at all, especially those.</p></div>
+      <div class="promise-card"><span class="pnum">2</span><p>I will never, under any circumstance, admit you were right in front of others. In private, maybe. Rarely.</p></div>
+      <div class="promise-card"><span class="pnum">3</span><p>First one in your corner during a fight, last one to leave it.</p></div>
+      <div class="promise-card"><span class="pnum">4</span><p>There's always room on the couch, and always a seat in every plan, no RSVP required.</p></div>
+      <div class="promise-card"><span class="pnum">5</span><p>Forever your free tech support, backup ATM, and favorite villain in your retellings of family stories.</p></div>
+    </div>
   </section>
 
   <section class="stats">
-    <div class="reveal-up"><span class="kicker">by the numbers</span><h2 class="sec-title">The math checks out (it does not)</h2></div>
+    <div class="reveal-up">
+      <div class="insights-head"><span class="kicker" style="margin:0;">board insights</span><span class="insights-chip">last 20 years</span></div>
+      <h2 class="sec-title">The math checks out (it does not)</h2>
+    </div>
     <div class="stats-grid">
       <div class="stat-card"><div class="stat-num" data-count="1000" data-suffix="+">0</div><div class="stat-label">fights won (by my own scoring)</div></div>
       <div class="stat-card"><div class="stat-num" id="errorStat">loading…</div><div class="stat-label">times I admitted you were right</div></div>
@@ -464,13 +531,23 @@
   </section>
 
   <section class="closing">
-    <span class="kicker">that's all</span>
-    <p class="big">Sisters don't need explaining. You're the noise I'd miss in a quiet house, the honesty I never asked for, and the safest place my secrets ever went.</p>
-    <p class="sign">— your one and only, most tolerant brother</p>
+    <div class="closing-pin reveal-up">
+      <p class="big">Sisters don't need explaining. You're the noise I'd miss in a quiet house, the honesty I never asked for, and the safest place my secrets ever went.</p>
+      <p class="sign">— your one and only, most tolerant brother</p>
+    </div>
+  </section>
+
+  <section class="related-wrap">
+    <div class="reveal-up"><span class="kicker">more like this</span><h2 class="sec-title" style="margin:0 auto .6rem;">Related searches</h2></div>
+    <div class="related-pills">
+      <span>brotherly love core</span><span>unhinged sibling era</span><span>rakhi 2026 aesthetic</span>
+      <span>proof he's soft</span><span>sisterhood but chaotic</span><span>family chat screenshots</span>
+      <span>why is he like this</span><span>annoyingly sentimental</span>
+    </div>
   </section>
 
   <footer>made with more love than coding skill · happy raksha bandhan 🪢
-    <span class="footer-secret">(yes I definitely spent way too long on the confetti physics)</span>
+    <span class="footer-secret">(yes I definitely spent way too long pretending this is a real Pinterest board)</span>
   </footer>
 
 </main>
@@ -485,14 +562,14 @@
   }, { threshold:0.2 });
   document.querySelectorAll('.reveal-up').forEach(el => revealObs.observe(el));
 
-  /* ---- confetti (shared) ---- */
+  /* ---- confetti ---- */
   const canvas = document.getElementById('confettiCanvas');
   const ctx = canvas.getContext('2d');
   let particles = [];
   let animId = null;
   function resize(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
   window.addEventListener('resize', resize); resize();
-  const colors = ['#D9A441', '#F2879B', '#E9DBFA', '#FFD3DE', '#452B45'];
+  const colors = ['#E2356B', '#E7A33F', '#E6D9FF', '#FFD3E1', '#3A1E2C'];
   function burstConfetti(originYFrac){
     if (reduceMotion) return;
     const count = 90;
@@ -518,11 +595,97 @@
     else { ctx.clearRect(0,0,canvas.width,canvas.height); animId = null; }
   }
 
+  /* ---- global click pin-drop ---- */
+  document.addEventListener('click', (e) => {
+    if (reduceMotion) return;
+    if (e.target.closest('.mm-card') || e.target.closest('#catchZone')) return;
+    const p = document.createElement('div');
+    p.className = 'click-pin';
+    p.textContent = '📌';
+    p.style.left = e.clientX + 'px';
+    p.style.top = e.clientY + 'px';
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 720);
+  });
+
+  /* ---- toast system ---- */
+  const toastStack = document.getElementById('toastStack');
+  const boardNames = [
+    "reasons he's actually iconic (rare)", "proof i tolerate him", "chaotic sibling core",
+    "receipts for future arguments", "unfortunately, family", "him but make it delusional",
+    "soft brother evidence (classified)", "things i'll never admit i liked"
+  ];
+  let saveCount = 0;
+  const pinCountText = document.getElementById('pinCountText');
+  function showToast(text, sys){
+    const t = document.createElement('div');
+    t.className = 'toast' + (sys ? ' sys' : '');
+    t.innerHTML = '<span class="ic">' + (sys ? '🔔' : '📌') + '</span><span>' + text + '</span>';
+    toastStack.appendChild(t);
+    requestAnimationFrame(() => t.classList.add('in'));
+    setTimeout(() => { t.classList.remove('in'); setTimeout(() => t.remove(), 400); }, 3000);
+    if (toastStack.children.length > 3) toastStack.firstChild.remove();
+  }
+  function saveToast(){
+    saveCount++;
+    const board = boardNames[Math.floor(Math.random()*boardNames.length)];
+    showToast('Saved to "' + board + '"', false);
+    pinCountText.textContent = (48 + saveCount) + ' pins';
+    burstConfetti(0.15);
+  }
+  document.body.addEventListener('click', (e) => {
+    const btn = e.target.closest('.pin-badge, .savebtn, #pinLetterBtn');
+    if (btn) saveToast();
+  });
+
+  /* ---- ambient fake notifications ---- */
+  const sysNotifs = [
+    "Your sister saved “he thinks he's the main character” to a board",
+    "New idea pin: “5 signs your brother needs a hobby”",
+    "Someone just followed the board “unconditional chaos”",
+    "3 people are typing in family chat…",
+    "Your board “rakhi 2026” got new saves"
+  ];
+  setInterval(() => {
+    if (document.hidden) return;
+    showToast(sysNotifs[Math.floor(Math.random()*sysNotifs.length)], true);
+  }, 16000);
+
+  /* ---- search bar cycling placeholder ---- */
+  const searchInput = document.getElementById('searchInput');
+  const searches = [
+    'annoying older brother starter pack', 'sibling love language: insults',
+    'rakhi outfit ideas but make it dramatic', 'proof i\'m the favorite',
+    'things to forgive him for (long list)', 'aesthetic ways to fight over the remote'
+  ];
+  let si = 0;
+  setInterval(() => {
+    if (reduceMotion) return;
+    searchInput.classList.add('fade');
+    setTimeout(() => {
+      si = (si+1) % searches.length;
+      searchInput.placeholder = 'Search “' + searches[si] + '”';
+      searchInput.classList.remove('fade');
+    }, 300);
+  }, 3400);
+
+  /* ---- bell panel ---- */
+  const bellBtn = document.getElementById('bellBtn');
+  const bellPanel = document.getElementById('bellPanel');
+  bellBtn.addEventListener('click', (e) => { e.stopPropagation(); bellPanel.classList.toggle('show'); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.bell-wrap')) bellPanel.classList.remove('show'); });
+
+  /* ---- fake follow button ---- */
+  document.getElementById('followFakeBtn').addEventListener('click', () => showToast('You already are. It\'s in the blood.', true));
+
+  /* ---- sponsored ad joke ---- */
+  document.getElementById('adBtn').addEventListener('click', () => showToast('nice try. no ads here, only feelings.', true));
+
   /* ---- progress tracker ---- */
-  const progressDotsEl = document.getElementById('progressDots');
+  const progressPinsEl = document.getElementById('progressPins');
   const progress = { hearts:false, memory:false, letter:false };
   function updateProgress(){
-    progressDotsEl.textContent = [progress.hearts, progress.memory, progress.letter].map(v => v ? '🔓' : '🔒').join('');
+    progressPinsEl.textContent = [progress.hearts, progress.memory, progress.letter].map(v => v ? '📍' : '📌').join('');
   }
 
   /* ---- generic unlock ---- */
@@ -539,10 +702,11 @@
     "okay fine, that's not a real photo, I never uploaded one",
     "still not a real photo. persistence noted though",
     "alright, truth: I just didn't want to pick a favorite one",
-    "last one — happy raksha bandhan, seriously, go finish the page 🩷"
+    "last one — happy raksha bandhan, seriously, go finish the board 🩷"
   ];
   let polaroidTaps = 0;
-  polaroid.addEventListener('click', () => {
+  polaroid.addEventListener('click', (e) => {
+    if (e.target.closest('.savebtn')) return;
     polaroidTaps++;
     if (polaroidTaps <= secretLines.length){
       polaroidSecret.textContent = secretLines[polaroidTaps-1];
@@ -554,16 +718,16 @@
     const r = polaroid.getBoundingClientRect();
     const px = (e.clientX - r.left)/r.width - 0.5;
     const py = (e.clientY - r.top)/r.height - 0.5;
-    polaroid.style.transform = `rotate(-6deg) rotateX(${(-py*10).toFixed(2)}deg) rotateY(${(px*10).toFixed(2)}deg)`;
+    polaroid.style.transform = `rotate(-5deg) rotateX(${(-py*10).toFixed(2)}deg) rotateY(${(px*10).toFixed(2)}deg)`;
   });
-  polaroid.addEventListener('mouseleave', () => { polaroid.style.transform = 'rotate(-6deg)'; });
+  polaroid.addEventListener('mouseleave', () => { polaroid.style.transform = 'rotate(-5deg)'; });
 
   /* ---- sister picker ---- */
   const themes = {
-    1: { c1:'#F2879B', c2:'#C4832B', tag:'card 01', title:'The General', desc:'Self-appointed head of operations. Approves all major family decisions. Vetoes most of mine, without a hearing.' },
-    2: { c1:'#B7E0CE', c2:'#4E9C7C', tag:'card 02', title:'The Diplomat', desc:'Negotiates every family dispute to a standstill. Wins arguments purely by outlasting everyone else in the room.' },
-    3: { c1:'#E9DBFA', c2:'#8E6FC2', tag:'card 03', title:'The Main Character', desc:'Every story somehow becomes about her, plot twist included. At this point, we just let it happen.' },
-    4: { c1:'#FFD3DE', c2:'#D9A441', tag:'card 04', title:'The Wildcard', desc:'Unpredictable. Occasionally feral. Always, somehow, immediately and fully forgiven.' },
+    1: { c1:'#E2356B', c2:'#B81D53', tag:'board cover 01', title:'The General', desc:'Self-appointed head of operations. Approves all major family decisions. Vetoes most of mine, without a hearing.', pins:['unbothered core','tactical texting','the final say'] },
+    2: { c1:'#4E9C7C', c2:'#3A7E63', tag:'board cover 02', title:'The Diplomat', desc:'Negotiates every family dispute to a standstill. Wins arguments purely by outlasting everyone else in the room.', pins:['peace talks','patience era','never loses'] },
+    3: { c1:'#8E6FC2', c2:'#6C4DA0', tag:'board cover 03', title:'The Main Character', desc:'Every story somehow becomes about her, plot twist included. At this point, we just let it happen.', pins:['plot armor','lead role energy','no notes'] },
+    4: { c1:'#E7A33F', c2:'#C9822D', tag:'board cover 04', title:'The Wildcard', desc:'Unpredictable. Occasionally feral. Always, somehow, immediately and fully forgiven.', pins:['feral but loveable','zero warning','instantly forgiven'] },
   };
   const buttons = document.querySelectorAll('.pick-btn');
   const archetype = document.getElementById('archetype');
@@ -572,11 +736,12 @@
       buttons.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const t = themes[btn.dataset.n];
-      document.documentElement.style.setProperty('--rose', t.c1);
-      document.documentElement.style.setProperty('--gold-deep', t.c2);
+      document.documentElement.style.setProperty('--pin-red', t.c1);
+      document.documentElement.style.setProperty('--pin-red-deep', t.c2);
       document.getElementById('arch-tag').textContent = t.tag;
       document.getElementById('arch-title').textContent = t.title;
       document.getElementById('arch-desc').textContent = t.desc;
+      document.getElementById('arch-pins').innerHTML = t.pins.map(p => '<span class="pin-tag">'+p+'</span>').join('');
       archetype.classList.add('show');
     });
   });
@@ -585,8 +750,19 @@
   document.querySelectorAll('.board .flip-card').forEach(card => {
     card.addEventListener('click', () => card.classList.toggle('flipped'));
   });
+  /* ---- pin badges on truths flip cards + stats ---- */
+  document.querySelectorAll('#truthsBoard .flip-front').forEach((el,i) => {
+    const badge = document.createElement('button');
+    badge.className = 'pin-badge';
+    badge.innerHTML = '📌 Save';
+    el.appendChild(badge);
+    const stats = document.createElement('div');
+    stats.className = 'pin-stats';
+    stats.innerHTML = '<span>❤️ '+(Math.floor(Math.random()*900)+120)+'</span><span>💬 '+(Math.floor(Math.random()*80)+8)+'</span>';
+    el.appendChild(stats);
+  });
 
-  /* ---- group chat feed (reveals as scrolled into view) ---- */
+  /* ---- group chat feed ---- */
   const chatFeed = document.getElementById('chatFeed');
   const chatMessages = [
     { who:'them', name:'Sister', text:"did you eat my leftovers again" },
@@ -594,7 +770,7 @@
     { who:'them', name:'Sister', text:"he definitely did" },
     { who:'them', name:'Sister', text:"typical honestly" },
     { who:'me', name:'Me', text:"in my defense, they looked lonely in there" },
-    { who:'me', name:'Me', text:"anyway happy raksha bandhan, made you a whole website, we're even now right" },
+    { who:'me', name:'Me', text:"anyway happy raksha bandhan, made you a whole pinterest board, we're even now right" },
     { who:'them', name:'Sister', text:"absolutely not. bring food." },
   ];
   chatMessages.forEach(m => {
@@ -640,7 +816,7 @@
         heartsDone = true;
         clearInterval(heartInterval);
         catchZone.querySelectorAll('.floating-heart').forEach(el => el.remove());
-        gateAStatus.textContent = '🔓 Unlocked!';
+        gateAStatus.textContent = '📌 Unlocked!';
         gateAStatus.classList.add('done');
         progress.hearts = true; updateProgress();
         unlockSection('truthsSection');
@@ -678,7 +854,7 @@
         gateBStatus.textContent = matchedPairs + ' / 3 matched';
         if (matchedPairs >= 3){
           memoryDone = true;
-          gateBStatus.textContent = '🔓 Unlocked!';
+          gateBStatus.textContent = '📌 Unlocked!';
           gateBStatus.classList.add('done');
           progress.memory = true; updateProgress();
           unlockSection('letterSection');
@@ -741,29 +917,13 @@
   }, { threshold:0.5 });
   errObs.observe(errStat);
 
-  /* ---- scroll thread ---- */
-  const fill = document.getElementById('threadFill');
-  const tassel = document.getElementById('tassel');
-  const railLen = 3000;
-  let tied = false;
-  function updateThread(){
-    const h = document.documentElement;
-    const scrollTop = h.scrollTop || document.body.scrollTop;
-    const scrollH = h.scrollHeight - h.clientHeight;
-    const pct = scrollH > 0 ? Math.min(scrollTop/scrollH, 1) : 0;
-    fill.style.strokeDashoffset = railLen - (railLen*pct);
-    tassel.style.top = (pct*96) + '%';
-    if (pct > 0.98 && !tied){ tied = true; tassel.textContent = '🎀'; burstConfetti(0.5); }
-  }
-  window.addEventListener('scroll', updateThread, { passive:true });
-  updateThread();
-
   /* ---- tie button ---- */
   const tieBtn = document.getElementById('tieBtn');
   const revealMsg = document.getElementById('revealMsg');
   tieBtn.addEventListener('click', () => {
     revealMsg.classList.add('show');
     burstConfetti(0.5);
+    showToast('Thread officially pinned to your heart 📌', true);
     tieBtn.disabled = true;
     tieBtn.style.opacity = '0.6';
     tieBtn.textContent = 'Tied ✓';
@@ -782,7 +942,7 @@
     "One 'I'll cover for you' favor, redeemable once, use it wisely, use it well.",
     "One embarrassing childhood story stays buried forever — my silence, fully guaranteed.",
   ];
-  const wheelColors = ['#F2879B','#FFD3DE','#E9DBFA','#B7E0CE','#FCE3C6','#D9A441','#F2879B','#E9DBFA'];
+  const wheelColors = ['#E2356B','#FFD3E1','#E6D9FF','#B7E0CE','#FFE7AE','#E7A33F','#E2356B','#E6D9FF'];
   (function buildWheel(){
     const cx=100, cy=100, r=96;
     let svgContent = '';
@@ -791,12 +951,12 @@
       const a1 = ((i+1)*45 - 90) * Math.PI/180;
       const x0 = cx + r*Math.cos(a0), y0 = cy + r*Math.sin(a0);
       const x1 = cx + r*Math.cos(a1), y1 = cy + r*Math.sin(a1);
-      svgContent += `<path d="M${cx},${cy} L${x0.toFixed(2)},${y0.toFixed(2)} A${r},${r} 0 0,1 ${x1.toFixed(2)},${y1.toFixed(2)} Z" fill="${wheelColors[i]}" stroke="#FFFBF6" stroke-width="2"/>`;
+      svgContent += `<path d="M${cx},${cy} L${x0.toFixed(2)},${y0.toFixed(2)} A${r},${r} 0 0,1 ${x1.toFixed(2)},${y1.toFixed(2)} Z" fill="${wheelColors[i]}" stroke="#FFF8F3" stroke-width="2"/>`;
       const mid = (i*45 + 22.5 - 90) * Math.PI/180;
       const ex = cx + (r*0.68)*Math.cos(mid), ey = cy + (r*0.68)*Math.sin(mid);
       svgContent += `<text x="${ex.toFixed(2)}" y="${ey.toFixed(2)}" font-size="18" text-anchor="middle" dominant-baseline="middle">${segEmoji[i]}</text>`;
     }
-    svgContent += `<circle cx="${cx}" cy="${cy}" r="14" fill="#452B45"/>`;
+    svgContent += `<circle cx="${cx}" cy="${cy}" r="14" fill="#3A1E2C"/>`;
     wheelSvg.innerHTML = svgContent;
   })();
   const spinBtn = document.getElementById('spinBtn');
@@ -834,8 +994,8 @@
     scratchCanvas.width = box.width;
     scratchCanvas.height = box.height;
     const grad = sctx.createLinearGradient(0,0,box.width,box.height);
-    grad.addColorStop(0, '#E7BB63');
-    grad.addColorStop(1, '#D9A441');
+    grad.addColorStop(0, '#F0C475');
+    grad.addColorStop(1, '#E7A33F');
     sctx.fillStyle = grad;
     sctx.fillRect(0,0,box.width,box.height);
     sctx.fillStyle = 'rgba(255,255,255,.85)';
